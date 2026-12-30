@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "24.1.0",
+  "file": "$HOME/explainer-video/projects/volcano-documentary-v24-4/out/volcano-hindi-v24-4-9x16-1080p.mp4",
+  "fileBytes": 61173425,
+  "objectivePass": true,
+  "checks": {
+    "resolutionOk": true,
+    "fpsOk": true,
+    "codecH264Ok": true,
+    "pixFmtYuv420pOk": true,
+    "bt709Tagged": true,
+    "audioPresent": true,
+    "avSyncOk": true,
+    "durationOk": true,
+    "loudnessOk": true,
+    "noClippingOk": true,
+    "noBlackFrames": true,
+    "noLongFreezes": true,
+    "noUnexpectedBlackBars": true
+  },
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "nbFrames": 2052,
+    "videoDurationSec": 68.4,
+    "audioDurationSec": 68.4,
+    "avMismatchSec": 0,
+    "bitrateBps": 7154786,
+    "colorPrimaries": "bt709",
+    "colorTransfer": "bt709",
+    "colorSpace": "bt709",
+    "integratedLufs": -14,
+    "lraLu": 1.9,
+    "truePeakDbfs": -1.9,
+    "blackEvents": 0,
+    "freezeEvents": 0,
+    "dominantCrop": "crop=1080:1920:0:0"
+  },
+  "subjectiveReviewStatus": "HUMAN_VISUAL_INSPECTION_REQUIRED",
+  "disclaimer": "Automated QC V2 validates technical container, signal, and temporal invariants only — it CANNOT assign subjective visual quality scores."
+}

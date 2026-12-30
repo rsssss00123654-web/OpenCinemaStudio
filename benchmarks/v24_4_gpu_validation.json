@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "24.4.0",
+  "project": "volcano-documentary-v24-4",
+  "kaggleFirstAttempt": {
+    "slug": "<USER>/v24-4-volcano-alloc-probe",
+    "polls": 6,
+    "elapsedSec": 308.7,
+    "result": "TIMEOUT_QUEUED",
+    "deletedVerifiedMatches": 0,
+    "logFile": "projects/volcano-documentary-v24-4/gen/kaggle_alloc_log.json"
+  },
+  "colabFallback": {
+    "sessionName": "v24-4-volcano-gpu",
+    "accelerator": "Tesla T4",
+    "gpuUuid": "GPU-fa446da8-02e6-c125-963d-11f56fe167eb",
+    "pciBusId": "00000000:00:04.0",
+    "vramTotalMiB": 15360,
+    "vramFreeInitialMiB": 14910,
+    "webglRenderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "nvencHardwareVerified": true,
+    "pageErrors": 0,
+    "terminatedAfterDownload": true,
+    "activeSessionsAfterStop": 0
+  }
+}

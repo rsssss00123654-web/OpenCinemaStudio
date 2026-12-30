@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "24.4.0",
+  "project": "volcano-documentary-v24-4",
+  "researchManifest": "projects/volcano-documentary-v24-4/research_manifest.json",
+  "sources": [
+    { "org": "USGS Volcano Hazards Program", "url": "https://www.usgs.gov/programs/VHP" },
+    { "org": "Smithsonian Global Volcanism Program", "url": "https://volcano.si.edu/" }
+  ],
+  "claimsVerified": [
+    "Earth's mantle is mostly solid rock; magma forms via localized partial melting.",
+    "Magma buoyancy and pressure differences drive ascent through fractures and conduits.",
+    "Subvolcanic storage consists of interconnected crystal-mush regions and melt lenses, not a single giant spherical hollow chamber.",
+    "Dissolved gases (H2O, CO2, SO2) exsolve into expanding bubbles as confining pressure decreases during ascent.",
+    "Eruption style (effusive vs explosive) depends on magma viscosity/composition and gas behavior.",
+    "Surface magma is called lava and cools/solidifies into new volcanic rock (e.g., basalt)."
+  ],
+  "visualDisclaimersApplied": [
+    "CONCEPTUAL · SOURCE: USGS / GVP · EARTH'S MANTLE IS MOSTLY SOLID ROCK (s03)",
+    "CONCEPTUAL · NOT A HOLLOW SPHERE · INTERCONNECTED MELT LENSES (s05)",
+    "DECOMPRESSION · ILLUSTRATIVE · LESS PRESSURE -> LARGER BUBBLES (s06)",
+    "TIME-COMPRESSED · ILLUSTRATIVE · COOLING INTO BASALT (s10)",
+    "ILLUSTRATIVE FOOTAGE (s08, s09)"
+  ]
+}

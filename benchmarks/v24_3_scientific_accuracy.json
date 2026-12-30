@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "24.3.0",
+  "project": "submarine-internet-documentary-v24-3",
+  "researchManifest": "projects/submarine-internet-documentary-v24-3/research_manifest.json",
+  "verifiedClaims": [
+    {
+      "claim": ">99% of intercontinental data traffic travels via submarine fiber-optic cables; satellites carry <1%.",
+      "sources": ["ITU", "TeleGeography"],
+      "visualLabel": "99%+ SUBSEA DATA* · SOURCE: ITU / TELEGEOGRAPHY · ILLUSTRATIVE ROUTES",
+      "status": "VERIFIED"
+    },
+    {
+      "claim": "Concentric submarine cable protection layers include outer PE jacket, steel armor, PE insulation, copper DC conductor tube, steel strength core, and glass optical fibers.",
+      "sources": ["ICPC"],
+      "visualLabel": "PROTECTIVE LAYERS · GENERIC · PE JACKET / STEEL ARMOR / PE INSULATION / COPPER TUBE / OPTICAL FIBERS",
+      "status": "VERIFIED_AND_ANCHOR_CHECKED"
+    },
+    {
+      "claim": "Optical repeaters (EDFAs) are typically spaced every 50-100 km and powered remotely via direct current in the copper conductor layer.",
+      "sources": ["ICPC", "Global Marine"],
+      "visualLabel": "SIGNAL AMPLIFICATION · EDFA · TYPICAL SPACING: 50-100 KM · POWERED BY COPPER LAYER",
+      "status": "VERIFIED"
+    },
+    {
+      "claim": "Light pulses inside optical fiber are an illustrative visualization — real cables emit no externally visible light.",
+      "sources": ["Physics / Engineering Standard"],
+      "visualLabel": "ILLUSTRATIVE VISUALIZATION · INTERNAL LIGHT SIGNAL",
+      "status": "QUALIFIED"
+    },
+    {
+      "claim": "Cable-laying ship and coastal landing station visuals represent illustrative documentary footage, not named commercial vessels/facilities.",
+      "sources": ["Production Policy"],
+      "visualLabel": "ILLUSTRATIVE FOOTAGE / SHORE CONNECTION",
+      "status": "QUALIFIED"
+    }
+  ]
+}

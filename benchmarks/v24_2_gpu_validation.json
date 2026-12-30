@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "24.2.0",
+  "gpuPolicyFollowed": "Kaggle Dual-T4 -> 369.1s poll @ 60s -> deleted & verified 0 matches -> free Colab T4 fallback",
+  "kaggleProbe": {
+    "slug": "<USER>/v24-2-gpu-alloc-probe",
+    "polls": 7,
+    "elapsedSec": 369.1,
+    "result": "TIMEOUT_QUEUED",
+    "deletedVerifiedMatches": 0
+  },
+  "colabT4ProductionRun": {
+    "session": "v24-2-gpu-render",
+    "gpuName": "Tesla T4",
+    "gpuUuid": "GPU-b436b270-408a-71b0-efd4-0f58a037106a",
+    "pciBusId": "00000000:00:04.0",
+    "vramTotalMb": 15360,
+    "vramUsedAfterRenderMb": 122,
+    "webglRendererVerified": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "softwareFallbackDetected": false,
+    "icdBootstrapModule": "core/render/kaggle/nvidia-icd-bootstrap.py (write_nvidia_icd_descriptors)",
+    "nvencVerified": true,
+    "nvencProbeFps": 54.86,
+    "dualGpuStatus": "NOT_TESTED_SINGLE_T4_COLAB_FALLBACK (Kaggle Dual-T4 remained QUEUED 369.1s)",
+    "sessionStartUtc": "2026-12-30T05:51:43Z",
+    "sessionStopUtc": "2026-12-30T05:56:56Z",
+    "sessionDurationSec": 313,
+    "shutdownVerified": true,
+    "paidUsd": 0.0
+  }
+}

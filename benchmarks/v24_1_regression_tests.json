@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "24.1.0",
+  "nodeTestSuite": {
+    "command": "node --test core/tests/*.test.mjs",
+    "testFiles": 21,
+    "testsTotal": 86,
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 14197.3
+  },
+  "multiGenreSmokeTests": {
+    "algorithm_manim_canvas_16x9_and_9x16": {
+      "tool": "core/render/readcheck.mjs",
+      "aspectBothPassed": true,
+      "portraitMinPixelStd": 34.2,
+      "portraitMaxMotionDiff": 21.72,
+      "issues": []
+    },
+    "ancient_athens_3d_historical": {
+      "tool": "core/render/readcheck.mjs",
+      "aspectBothPassed": false,
+      "reason": "page.waitForFunction timed out at 12000ms on CPU SwiftShader initial shader compile (pre-existing heavy 3D demo, not a V24.1 regression)."
+    },
+    "ai_chip_v24_1_vertical_9x16": {
+      "scientificClaimsPassed": "6/6",
+      "matrixProductCheck": "4x4x4 OK",
+      "pageErrors": 0
+    }
+  },
+  "protectedChecksums": {
+    "manifestsVerified": 10,
+    "uniqueProtectedFiles": 192,
+    "note": "Final post-composite verification recorded in task-4048 stdout and v24_1_final_report.md."
+  },
+  "hardInvariants": {
+    "threeDependency": "^0.170.0",
+    "skillMdBytes": 23719,
+    "partnerUrlMatches": 4,
+    "v24BaselineMp4Unchanged": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "24.4.0",
+  "startedAt": "2026-12-30T10:27:36.099Z",
+  "timeoutMs": 15000,
+  "samplesPerAspect": 4,
+  "totalStyles": 133,
+  "results": {
+    "3d-globe-network": {
+      "status": "passed",
+      "durationMs": 30656,
+      "issues": []
+    },
+    "agent-swarm-orch": {
+      "status": "passed",
+      "durationMs": 22053,
+      "issues": []
+    },
+    "ai-automation-pipeline": {
+      "status": "timed_out",
+      "durationMs": 15673,
+      "error": "page.waitForFunction: Timeout 15000ms exceeded."
+    },
+    "ai-risk-creature-fable": {
+      "status": "passed",
+      "durationMs": 8851,
+      "issues": []
+    },
+    "algorithm-manim-canvas": {
+      "status": "passed",
+      "durationMs": 3625,
+      "issues": []
+    },
+    "amerra-medical-3d": {
+      "status": "timed_out",
+      "durationMs": 35003,
+      "error": "BATCH_TIMEOUT_30000ms"
+    },
+    "anatomy-orbit-tutorial": {
+      "status": "timed_out",
+      "durationMs": 35005,
+      "error": "BATCH_TIMEOUT_30000ms"
+    },
+    "ancient-athens-3d": {
+      "status": "timed_out",
+      "durationMs": 15878,
+      "error": "page.waitForFunction: Timeout 15000ms exceeded."
+    },
+    "ancient-civ-mapboard": {
+      "status": "passed",
+      "durationMs": 9491,
+      "issues": []
+    },
+    "api-cost-showdown": {
+      "status": "timed_out",
+      "durationMs": 35002,
+      "error": "BATCH_TIMEOUT_30000ms"
+    },
+    "astrum-space-odyssey": {
+      "status": "timed_out",
+      "durationMs": 35002,
+      "error": "BATCH_TIMEOUT_30000ms"
+    },
+    "aviation-blackbox-radar": {
+      "status": "passed",
+      "durationMs": 30197,
+      "issues": []
+    },
+    "aviation-design-chronicle": {
+      "status": "timed_out",
+      "durationMs": 35001,
+      "error": "BATCH_TIMEOUT_30000ms"
+    },
+    "battle-map-tactics": {
+      "status": "timed_out",
+      "durationMs": 35007,
+      "error": "BATCH_TIMEOUT_30000ms"
+    },
+    "bazbattles-war-parchment": {
+      "status": "passed",
+      "durationMs": 15536,
+      "issues": []
+    }
+  },
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "timedOut": 8,
+    "untested": 118
+  },
+  "updatedAt": "2026-12-30T10:33:38.409Z"
+}

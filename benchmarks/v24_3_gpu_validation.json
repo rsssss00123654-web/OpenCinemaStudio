@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "24.3.0",
+  "project": "submarine-internet-documentary-v24-3",
+  "kaggleFirstAttempt": {
+    "slug": "<USER>/v24-3-subsea-alloc-probe",
+    "polls": 7,
+    "elapsedSec": 369.3,
+    "result": "TIMEOUT_QUEUED",
+    "deletedVerifiedMatches": 0,
+    "logFile": "projects/submarine-internet-documentary-v24-3/gen/kaggle_alloc_log.json"
+  },
+  "colabFallback": {
+    "sessionName": "v24-3-subsea-gpu",
+    "accelerator": "Tesla T4",
+    "gpuUuid": "GPU-83f49e3d-fe2c-e883-7108-276cc463cfa7",
+    "pciBusId": "00000000:00:04.0",
+    "vramTotalMiB": 15360,
+    "vramFreeInitialMiB": 14910,
+    "torchVersion": "2.14.1+cu130",
+    "diffusersVersion": "0.43.0",
+    "transformersVersion": "5.24.1",
+    "webglRenderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "nvencHardwareVerified": true,
+    "pageErrors": 0,
+    "terminatedAfterDownload": true,
+    "activeSessionsAfterStop": 0
+  }
+}

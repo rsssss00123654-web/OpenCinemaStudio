@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "24.1.0",
+  "file": "$HOME/explainer-video/projects/rocket-vacuum-documentary-v24-5/out/rocket-vacuum-hindi-v24-5-9x16-1080p.mp4",
+  "fileBytes": 25994450,
+  "objectivePass": false,
+  "checks": {
+    "resolutionOk": true,
+    "fpsOk": true,
+    "codecH264Ok": true,
+    "pixFmtYuv420pOk": true,
+    "bt709Tagged": true,
+    "audioPresent": true,
+    "avSyncOk": true,
+    "durationOk": true,
+    "loudnessOk": true,
+    "noClippingOk": true,
+    "noBlackFrames": true,
+    "noLongFreezes": false,
+    "noUnexpectedBlackBars": true
+  },
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "nbFrames": 2274,
+    "videoDurationSec": 75.8,
+    "audioDurationSec": 75.8,
+    "avMismatchSec": 0,
+    "bitrateBps": 2743477,
+    "colorPrimaries": "bt709",
+    "colorTransfer": "bt709",
+    "colorSpace": "bt709",
+    "integratedLufs": -13.9,
+    "lraLu": 3.9,
+    "truePeakDbfs": -1.5,
+    "blackEvents": 0,
+    "freezeEvents": 3,
+    "dominantCrop": "crop=1080:1920:0:0"
+  },
+  "subjectiveReviewStatus": "HUMAN_VISUAL_INSPECTION_REQUIRED",
+  "disclaimer": "Automated QC V2 validates technical container, signal, and temporal invariants only — it CANNOT assign subjective visual quality scores."
+}

@@ -1,0 +1,51 @@
+{
+  "report": {
+    "schemaVersion": "24.4.0",
+    "image": "/tmp/v24_4_s09_final.png",
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "metrics": {
+      "meanLuma": 85.71,
+      "stdLuma": 53.22,
+      "crushedShadowFrac": 0.0223,
+      "bloomClipFrac": 0.0048,
+      "midFrameTextureGrad": 2.47
+    },
+    "deterministicAutomated": {
+      "passed": true,
+      "failures": [],
+      "labelChecks": [
+        {
+          "name": "EXPLOSIVE_ASH_PLUME_TAG",
+          "contrastRatio": 10.14,
+          "minRequired": 4.5,
+          "bgMedianRgb": [
+            21.0,
+            26.0,
+            32.0
+          ],
+          "ok": true
+        }
+      ]
+    },
+    "imageAnalysisHeuristics": {
+      "flags": []
+    },
+    "modelAssisted": {
+      "status": "UNAVAILABLE_NO_VLM_LOADED",
+      "note": "No local VLM installed; subjective realism is NOT fabricated."
+    },
+    "humanReviewRequired": true,
+    "subjectiveScore": null
+  },
+  "repairPlan": {
+    "shotId": "v24_4_s09_final",
+    "attempt": 1,
+    "maxAttempts": 2,
+    "withinBudget": true,
+    "needsRepair": false,
+    "actions": []
+  }
+}

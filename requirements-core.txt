@@ -1,0 +1,7 @@
+# OpenCinemaStudio — Lightweight Core Python Dependencies
+# Optional GPU AI (torch, diffusers, transformers) installed separately on GPU runtimes.
+numpy>=1.26
+pillow>=10.0
+scipy>=1.11
+edge-tts>=6.1
+requests>=2.31

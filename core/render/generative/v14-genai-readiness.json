@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "14.0.0",
+  "hostVm": "CPU-only (4 vCPU, 15 GiB RAM, 0 GPUs)",
+  "gpuTarget": "NVIDIA Tesla T4 (14.9 GiB VRAM, Turing SM 7.5 — FP16 supported, NO native BF16/FP8 Tensor Cores)",
+  "gpuDepsInstalledOnCpuVm": false,
+  "largeModelsDownloaded": false,
+  "backends": [
+    {
+      "id": "comfyui",
+      "repo": "https://github.com/Comfy-Org/ComfyUI",
+      "license": "GPL-3.0",
+      "status": "GPU TESTING PENDING",
+      "vramMinGb": 10,
+      "precisionOnT4": "FP16 / INT8 (no native FP8)",
+      "notes": "Workflow orchestration only; no GPU deps installed on CPU VM."
+    },
+    {
+      "id": "wan_2_1_1_3b",
+      "repo": "https://github.com/Wan-Video/Wan2.1",
+      "license": "Apache-2.0",
+      "status": "GPU TESTING PENDING",
+      "vramMinGb": 10,
+      "precisionOnT4": "FP16 quantized (~8–10 GB)",
+      "notes": "14B variant exceeds single Tesla T4 VRAM; only 1.3B is realistic."
+    },
+    {
+      "id": "ltx_video",
+      "repo": "https://github.com/Lightricks/LTX-Video",
+      "license": "Open weights (verify Lightricks license)",
+      "status": "GPU TESTING PENDING",
+      "vramMinGb": 12,
+      "precisionOnT4": "FP16",
+      "notes": "Tight VRAM fit on 14.9 GiB T4; model weights NOT downloaded."
+    },
+    {
+      "id": "hunyuan_video",
+      "repo": "https://github.com/Tencent/HunyuanVideo",
+      "license": "Tencent Community License (verify regional/commercial terms)",
+      "status": "INCOMPATIBLE_SINGLE_T4_FULL",
+      "vramMinGb": 24,
+      "notes": "Full precision far exceeds single T4 14.9 GiB VRAM."
+    },
+    {
+      "id": "musetalk",
+      "repo": "https://github.com/TMElyralab/MuseTalk",
+      "license": "MIT",
+      "status": "GPU TESTING PENDING",
+      "vramMinGb": 8,
+      "precisionOnT4": "FP16",
+      "notes": "Viable on T4 for talking-head lip-sync; weights NOT downloaded."
+    },
+    {
+      "id": "liveportrait",
+      "repo": "https://github.com/KlingAIResearch/LivePortrait",
+      "license": "MIT (verify pretrained weight terms)",
+      "status": "GPU TESTING PENDING",
+      "vramMinGb": 8,
+      "precisionOnT4": "FP16",
+      "notes": "Viable on T4 for portrait animation; weights NOT downloaded."
+    }
+  ]
+}

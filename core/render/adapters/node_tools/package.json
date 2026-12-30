@@ -1,0 +1,1 @@
+{"name":"explainer-video-v13-adapters","private":true,"type":"module","dependencies":{"@motion-canvas/core":"^3.17.2","echarts":"^6.1.0","hyperframes":"^0.10.81","maplibre-gl":"^6.23.1"}}

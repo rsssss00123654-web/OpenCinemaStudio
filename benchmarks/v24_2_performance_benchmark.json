@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "24.2.0",
+  "controlled_s08_30f_1080x1920": {
+    "localCpu_1w_swiftshader_sec": 46.19,
+    "localCpu_1w_fps": 0.65,
+    "teslaT4_gpu_1w_sec": 2.12,
+    "teslaT4_gpu_1w_fps": 14.15,
+    "teslaT4_gpu_2w_inclLoad_sec": 2.31,
+    "teslaT4_gpu_2w_fps": 12.99,
+    "measuredGpuSpeedup_1w_vs_Cpu_1w": 21.79,
+    "measuredGpuSpeedup_2w_vs_Cpu_1w": 20.0
+  },
+  "fullDeterministicProduction": {
+    "v24_cpu_724f_sec": 387.4,
+    "v24_1_cpu_724f_2w_sec": 412.7,
+    "v24_2_teslaT4_gpu_768f_2w_nvenc_sec": 59.2,
+    "v24_2_teslaT4_combinedFps": 12.97,
+    "speedupVsV24_1Cpu": 6.97,
+    "overlays_195_rgba_pngs_sec": 48.63,
+    "totalGpuScriptInclBenchAndPackSec": 117.13
+  },
+  "endToEndSummary": {
+    "v24_cold_approx_min": 42.6,
+    "v24_1_warm_local_approx_min": 10.5,
+    "v24_2_kaggle_poll_sec": 369.1,
+    "v24_2_colab_session_sec": 313,
+    "v24_2_incremental_single_shot_sec": 9.09,
+    "v24_2_warm_gpu_render_only_min": 1.95,
+    "operatingCostUsd": 0.0,
+    "newTtsCredits": 0,
+    "newLargeModelsDownloaded": 0
+  },
+  "honestNotes": [
+    "2-worker GPU benchmark included fresh browser launch + shader compile inside the timed window.",
+    "Encoding-only NVENC probe (54.86 FPS) is reported separately from real end-to-end WebGL+capture+encode throughput (12.97-14.15 FPS).",
+    "Dual-GPU distribution was not tested because Kaggle Dual-T4 remained QUEUED for 369.1s."
+  ]
+}

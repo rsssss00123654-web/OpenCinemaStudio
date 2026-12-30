@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "24.4.0",
+  "project": "volcano-documentary-v24-4",
+  "gpu": "NVIDIA Tesla T4 (GPU-fa446da8-02e6-c125-963d-11f56fe167eb)",
+  "stages": {
+    "stageA_flux2_qwen3_encoder_bf16": { "prompts": 6, "totalSec": 249.86, "peakAllocMb": 7998.3 },
+    "stageB_flux2_klein_4b_fp16": {
+      "keyframes": 6,
+      "resolution": "576x1024",
+      "totalSec": 257.41,
+      "perImageSec": {
+        "s01_eruption_hook": 5.82,
+        "s02_hidden_world": 4.77,
+        "s08_lava_flow": 4.82,
+        "s09_explosive_plume": 4.85,
+        "s11_changing_earth": 4.89,
+        "s12_cinematic_ending": 4.94
+      },
+      "peakAllocMb": 8954.6
+    },
+    "stageC_t5_xxl_encoder_bf16": { "prompts": 3, "totalSec": 138.14, "peakAllocMb": 9172.6 },
+    "stageD_ltx_video_2b_098_fp16": {
+      "clips": 3,
+      "resolution": "512x768",
+      "numFramesEach": 97,
+      "downloadSec": 69.65,
+      "loadSec": 24.64,
+      "perClipInferSec": {
+        "s01_eruption_hook": 18.18,
+        "s08_lava_flow": 17.37,
+        "s09_explosive_plume": 17.97
+      },
+      "peakAllocMb": 8551.2
+    },
+    "stageE_threejs_vulkan_webgl2_nvenc": {
+      "deterministicShots": 9,
+      "detFrames": 1659,
+      "shotsWallSec": 137.96,
+      "effectiveDetFps": 12.03,
+      "rgbaOverlaySec": 80.27,
+      "stageTotalSec": 268.63,
+      "comparisonNote": "12.03 FPS (Material System V3 256px 5-map PBR rock/lava displacement) vs V24.3 14.95 FPS (lighter tech PBR scenes)."
+    }
+  },
+  "finalAssembly": {
+    "outputFile": "projects/volcano-documentary-v24-4/out/volcano-hindi-v24-4-9x16-1080p.mp4",
+    "fileBytes": 61173425,
+    "frames": 2052,
+    "durationSec": 68.4,
+    "avMismatchSec": 0.0,
+    "audioLufs": -14.0,
+    "truePeakDbfs": -1.9
+  },
+  "unitTestSuite": { "command": "node --test core/tests/*.test.mjs", "passed": 95, "failed": 0, "durationSec": 17.0 }
+}

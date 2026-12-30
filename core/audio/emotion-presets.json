@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "13.0.0",
+  "description": "18 ElevenLabs V4/V3 compatible voice acting presets (acting instructions kept separate from spoken text; audio tags only injected when model capability supports them).",
+  "presets": {
+    "calm_documentary":        { "stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "speed": 0.96, "audioTag": "[calm]", "pauseBefore": 0.25, "pauseAfter": 0.45, "energy": 0.45 },
+    "curious_science":         { "stability": 0.48, "similarity_boost": 0.78, "style": 0.28, "speed": 1.02, "audioTag": "[curious]", "pauseBefore": 0.18, "pauseAfter": 0.35, "energy": 0.65 },
+    "emotional_father":        { "stability": 0.34, "similarity_boost": 0.82, "style": 0.38, "speed": 0.88, "audioTag": "[warm]", "pauseBefore": 0.45, "pauseAfter": 0.65, "energy": 0.52 },
+    "emotional_mother":        { "stability": 0.32, "similarity_boost": 0.82, "style": 0.40, "speed": 0.90, "audioTag": "[tender]", "pauseBefore": 0.40, "pauseAfter": 0.60, "energy": 0.50 },
+    "happy_child":             { "stability": 0.38, "similarity_boost": 0.75, "style": 0.45, "speed": 1.08, "audioTag": "[excited]", "pauseBefore": 0.12, "pauseAfter": 0.28, "energy": 0.85 },
+    "sarcastic_comedy":        { "stability": 0.36, "similarity_boost": 0.78, "style": 0.48, "speed": 1.00, "audioTag": "[sarcastic]", "pauseBefore": 0.22, "pauseAfter": 0.55, "energy": 0.72 },
+    "confused_character":      { "stability": 0.40, "similarity_boost": 0.76, "style": 0.32, "speed": 0.94, "audioTag": "[confused]", "pauseBefore": 0.32, "pauseAfter": 0.48, "energy": 0.48 },
+    "angry_character":         { "stability": 0.28, "similarity_boost": 0.82, "style": 0.55, "speed": 1.06, "audioTag": "[angry]", "pauseBefore": 0.15, "pauseAfter": 0.35, "energy": 0.92 },
+    "fearful_character":       { "stability": 0.25, "similarity_boost": 0.78, "style": 0.45, "speed": 1.04, "audioTag": "[worried]", "pauseBefore": 0.35, "pauseAfter": 0.50, "energy": 0.70 },
+    "suspense_narrator":       { "stability": 0.50, "similarity_boost": 0.82, "style": 0.30, "speed": 0.89, "audioTag": "[whispering]", "pauseBefore": 0.55, "pauseAfter": 0.75, "energy": 0.38 },
+    "historical_storyteller":  { "stability": 0.58, "similarity_boost": 0.82, "style": 0.24, "speed": 0.92, "audioTag": "[solemn]", "pauseBefore": 0.38, "pauseAfter": 0.55, "energy": 0.55 },
+    "news_presenter":          { "stability": 0.76, "similarity_boost": 0.84, "style": 0.08, "speed": 1.03, "audioTag": null, "pauseBefore": 0.12, "pauseAfter": 0.25, "energy": 0.62 },
+    "energetic_ad":            { "stability": 0.42, "similarity_boost": 0.80, "style": 0.52, "speed": 1.10, "audioTag": "[excited]", "pauseBefore": 0.08, "pauseAfter": 0.20, "energy": 0.90 },
+    "soft_romantic":           { "stability": 0.38, "similarity_boost": 0.82, "style": 0.32, "speed": 0.87, "audioTag": "[softly]", "pauseBefore": 0.40, "pauseAfter": 0.60, "energy": 0.35 },
+    "elderly_indian":          { "stability": 0.44, "similarity_boost": 0.82, "style": 0.28, "speed": 0.85, "audioTag": "[gentle]", "pauseBefore": 0.48, "pauseAfter": 0.70, "energy": 0.40 },
+    "quiet_reflective":        { "stability": 0.52, "similarity_boost": 0.80, "style": 0.18, "speed": 0.88, "audioTag": "[thoughtful]", "pauseBefore": 0.45, "pauseAfter": 0.72, "energy": 0.32 },
+    "excited_sports":          { "stability": 0.30, "similarity_boost": 0.80, "style": 0.62, "speed": 1.14, "audioTag": "[shouts]", "pauseBefore": 0.08, "pauseAfter": 0.22, "energy": 0.98 },
+    "serious_investigative":   { "stability": 0.66, "similarity_boost": 0.84, "style": 0.18, "speed": 0.94, "audioTag": "[serious]", "pauseBefore": 0.30, "pauseAfter": 0.48, "energy": 0.56 }
+  }
+}

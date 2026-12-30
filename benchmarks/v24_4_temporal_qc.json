@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "24.2.0",
+  "file": "projects/volcano-documentary-v24-4/out/volcano-hindi-v24-4-9x16-1080p.mp4",
+  "framesAnalyzed": 2052,
+  "fps": 30.0,
+  "durationSec": 68.4,
+  "audioDurationSec": 68.4,
+  "avMismatchSec": 0.0,
+  "lumaStats": {
+    "min": 0.63,
+    "mean": 74.9,
+    "max": 109.44,
+    "avgContrastStd": 46.78
+  },
+  "temporalMetrics": {
+    "meanNonCutDiff": 1.955,
+    "jitterStdNonCut": 1.856,
+    "flickerSpikesOver12Luma": 0,
+    "exposureJumpsOver20Luma": 0,
+    "exactDuplicatePairs": 3,
+    "maxStaticFreezeRunFrames": 1,
+    "maxStaticFreezeRunSec": 0.033
+  },
+  "subtitleChecks": {
+    "cueCount": 36,
+    "overruns": 0,
+    "overlaps": 0,
+    "ok": true
+  },
+  "previewsGenerated": [
+    {
+      "shotId": "s01_eruption_hook",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s01_eruption_hook_preview.mp4",
+      "bytes": 324352
+    },
+    {
+      "shotId": "s02_hidden_world",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s02_hidden_world_preview.mp4",
+      "bytes": 346684
+    },
+    {
+      "shotId": "s03_magma_formation",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s03_magma_formation_preview.mp4",
+      "bytes": 784680
+    },
+    {
+      "shotId": "s04_magma_rises",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s04_magma_rises_preview.mp4",
+      "bytes": 814536
+    },
+    {
+      "shotId": "s05_magma_storage",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s05_magma_storage_preview.mp4",
+      "bytes": 529509
+    },
+    {
+      "shotId": "s06_gases_pressure",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s06_gases_pressure_preview.mp4",
+      "bytes": 1964299
+    },
+    {
+      "shotId": "s07_eruption_types",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s07_eruption_types_preview.mp4",
+      "bytes": 283242
+    },
+    {
+      "shotId": "s08_lava_flow",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s08_lava_flow_preview.mp4",
+      "bytes": 413615
+    },
+    {
+      "shotId": "s09_explosive_plume",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s09_explosive_plume_preview.mp4",
+      "bytes": 372374
+    },
+    {
+      "shotId": "s10_cooling_rock",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s10_cooling_rock_preview.mp4",
+      "bytes": 647590
+    },
+    {
+      "shotId": "s11_changing_earth",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s11_changing_earth_preview.mp4",
+      "bytes": 364292
+    },
+    {
+      "shotId": "s12_cinematic_ending",
+      "file": "projects/volcano-documentary-v24-4/out/previews/s12_cinematic_ending_preview.mp4",
+      "bytes": 173688
+    }
+  ],
+  "objectiveTemporalPass": true,
+  "subjectiveReviewStatus": "HUMAN_PLAYBACK_INSPECTION_REQUIRED",
+  "disclaimer": "Automated temporal diagnostics detect flicker, freeze runs, jitter, and SRT bounds only \u2014 NOT subjective cinematic storytelling quality."
+}

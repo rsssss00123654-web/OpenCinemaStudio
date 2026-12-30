@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "24.1.0",
+  "cacheModule": "core/cache/content-cache-v24-1.mjs",
+  "cacheDir": "projects/ai-chip-tech-explainer-v24-1/cache",
+  "persistenceScope": "local_vm_persistent",
+  "ephemeralCloudCaveat": "Kaggle and Colab /content disks do NOT persist across terminated sessions.",
+  "trackedEntries": [
+    { "id": "shot01_hook", "category": "generative_clip", "source": "projects/ai-chip-tech-explainer-v24/gen/out/shot01_hook.mp4", "reusedFrom": "v24" },
+    { "id": "shot06_final", "category": "generative_clip", "source": "projects/ai-chip-tech-explainer-v24/gen/out/shot06_final.mp4", "reusedFrom": "v24" },
+    { "id": "master_mix_wav", "category": "audio", "source": "projects/ai-chip-tech-explainer-v24-1/audio/master_mix.wav", "reusedFrom": "v24 (0 new ElevenLabs credits)" }
+  ],
+  "totalTrackedBytes": 6626876,
+  "maxBudgetBytes": 2147483648,
+  "validationLookupHitRate": 1.0,
+  "incrementalPlanResult": {
+    "totalShots": 6,
+    "reuseCount": 2,
+    "regenerateCount": 4,
+    "cacheReuseRatio": 0.3333
+  },
+  "redundantModelDownloadsAvoided": ["FLUX.2-klein-4B (~15.0 GiB)", "LTX-Video 2B 0.9.8 + BF16 T5-XXL (14.777 GiB)"],
+  "redundantTtsCreditsAvoided": 397
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "24.2.0",
+  "file": "projects/rocket-vacuum-documentary-v24-5/out/rocket-vacuum-hindi-v24-5-9x16-1080p.mp4",
+  "framesAnalyzed": 2274,
+  "fps": 30.0,
+  "durationSec": 75.8,
+  "audioDurationSec": 75.8,
+  "avMismatchSec": 0.0,
+  "lumaStats": {
+    "min": 0.57,
+    "mean": 97.72,
+    "max": 224.12,
+    "avgContrastStd": 72.67
+  },
+  "temporalMetrics": {
+    "meanNonCutDiff": 0.751,
+    "jitterStdNonCut": 0.836,
+    "flickerSpikesOver12Luma": 0,
+    "exposureJumpsOver20Luma": 0,
+    "exactDuplicatePairs": 123,
+    "maxStaticFreezeRunFrames": 76,
+    "maxStaticFreezeRunSec": 2.533
+  },
+  "subtitleChecks": {
+    "cueCount": 23,
+    "overruns": 0,
+    "overlaps": 0,
+    "ok": true
+  },
+  "previewsGenerated": [
+    {
+      "shotId": "s01_launch_hook",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s01_launch_hook_preview.mp4",
+      "bytes": 366117
+    },
+    {
+      "shotId": "s02_vacuum_question",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s02_vacuum_question_preview.mp4",
+      "bytes": 362860
+    },
+    {
+      "shotId": "s03_ball_example",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s03_ball_example_preview.mp4",
+      "bytes": 172199
+    },
+    {
+      "shotId": "s04_hero_nozzle",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s04_hero_nozzle_preview.mp4",
+      "bytes": 297625
+    },
+    {
+      "shotId": "s05_action_reaction",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s05_action_reaction_preview.mp4",
+      "bytes": 569250
+    },
+    {
+      "shotId": "s06_air_vs_vacuum",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s06_air_vs_vacuum_preview.mp4",
+      "bytes": 320201
+    },
+    {
+      "shotId": "s07_onboard_oxidizer",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s07_onboard_oxidizer_preview.mp4",
+      "bytes": 180811
+    },
+    {
+      "shotId": "s08_thrust_space",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s08_thrust_space_preview.mp4",
+      "bytes": 364311
+    },
+    {
+      "shotId": "s09_engine_shutdown",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s09_engine_shutdown_preview.mp4",
+      "bytes": 255893
+    },
+    {
+      "shotId": "s10_inertia_orbit",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s10_inertia_orbit_preview.mp4",
+      "bytes": 150223
+    },
+    {
+      "shotId": "s11_resolution",
+      "file": "projects/rocket-vacuum-documentary-v24-5/out/previews/s11_resolution_preview.mp4",
+      "bytes": 302788
+    }
+  ],
+  "objectiveTemporalPass": false,
+  "subjectiveReviewStatus": "HUMAN_PLAYBACK_INSPECTION_REQUIRED",
+  "disclaimer": "Automated temporal diagnostics detect flicker, freeze runs, jitter, and SRT bounds only \u2014 NOT subjective cinematic storytelling quality."
+}

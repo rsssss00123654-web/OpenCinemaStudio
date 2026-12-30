@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "24.5.0",
+  "blenderIsolatedPath": "$HOME/.local/tools/blender-4.5.18-linux-x64/blender",
+  "blenderVersion": "4.5.18 LTS",
+  "cyclesAvailable": true,
+  "localCyclesDevice": "Intel Xeon CPU @ 2.20GHz (OIDN verified)",
+  "kaggleFirstAttempt": {
+    "slug": "<USER>/v24-5-rocket-alloc-probe",
+    "polls": 6,
+    "elapsedSec": 305.5,
+    "result": "TIMEOUT_QUEUED",
+    "deletedVerifiedMatches": 0
+  },
+  "colabFallback": {
+    "sessionName": "v24-5-rocket-gpu",
+    "accelerator": "Tesla T4",
+    "gpuUuid": "GPU-c1591b14-bddf-b8b6-3eac-fdd34a05c732",
+    "pciBusId": "00000000:00:04.0",
+    "webglRenderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "nvencHardwareVerified": true,
+    "stageASec": 267.34,
+    "stageBSec": 155.31,
+    "stageCSec": 252.45,
+    "stageDSec": 215.4,
+    "stageEShotsWallSec": 137.65,
+    "stageEDetFrames": 2136,
+    "stageEEffectiveDetFps": 15.52,
+    "stageEOverlaySec": 15.76,
+    "pageErrors": 0,
+    "terminatedAfterDownload": true,
+    "activeSessionsAfterStop": 0
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "24.2.0",
+  "file": "projects/submarine-internet-documentary-v24-3/out/submarine-internet-hindi-v24-3-9x16-1080p.mp4",
+  "framesAnalyzed": 1932,
+  "fps": 30.0,
+  "durationSec": 64.397,
+  "audioDurationSec": 64.4,
+  "avMismatchSec": 0.003,
+  "lumaStats": {
+    "min": 0.56,
+    "mean": 36.21,
+    "max": 94.88,
+    "avgContrastStd": 38.0
+  },
+  "temporalMetrics": {
+    "meanNonCutDiff": 0.476,
+    "jitterStdNonCut": 0.427,
+    "flickerSpikesOver12Luma": 0,
+    "exposureJumpsOver20Luma": 0,
+    "exactDuplicatePairs": 12,
+    "maxStaticFreezeRunFrames": 24,
+    "maxStaticFreezeRunSec": 0.8
+  },
+  "subtitleChecks": {
+    "cueCount": 33,
+    "overruns": 0,
+    "overlaps": 0,
+    "ok": true
+  },
+  "previewsGenerated": [
+    {
+      "shotId": "s01_phone_journey",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s01_phone_journey_preview.mp4",
+      "bytes": 205665
+    },
+    {
+      "shotId": "s02_global_network",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s02_global_network_preview.mp4",
+      "bytes": 362229
+    },
+    {
+      "shotId": "s03_ocean_descent",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s03_ocean_descent_preview.mp4",
+      "bytes": 382712
+    },
+    {
+      "shotId": "s04_seabed_cable",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s04_seabed_cable_preview.mp4",
+      "bytes": 520266
+    },
+    {
+      "shotId": "s05_optical_fiber",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s05_optical_fiber_preview.mp4",
+      "bytes": 243110
+    },
+    {
+      "shotId": "s06_cable_cutaway",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s06_cable_cutaway_preview.mp4",
+      "bytes": 217065
+    },
+    {
+      "shotId": "s07_optical_repeater",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s07_optical_repeater_preview.mp4",
+      "bytes": 278496
+    },
+    {
+      "shotId": "s08_cable_ship",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s08_cable_ship_preview.mp4",
+      "bytes": 253647
+    },
+    {
+      "shotId": "s09_deployment",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s09_deployment_preview.mp4",
+      "bytes": 113748
+    },
+    {
+      "shotId": "s10_landing_station",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s10_landing_station_preview.mp4",
+      "bytes": 299610
+    },
+    {
+      "shotId": "s11_connected_world",
+      "file": "projects/submarine-internet-documentary-v24-3/out/previews/s11_connected_world_preview.mp4",
+      "bytes": 435231
+    }
+  ],
+  "objectiveTemporalPass": true,
+  "subjectiveReviewStatus": "HUMAN_PLAYBACK_INSPECTION_REQUIRED",
+  "disclaimer": "Automated temporal diagnostics detect flicker, freeze runs, jitter, and SRT bounds only \u2014 NOT subjective cinematic storytelling quality."
+}

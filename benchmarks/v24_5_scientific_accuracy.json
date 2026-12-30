@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "24.5.0",
+  "project": "rocket-vacuum-documentary-v24-5",
+  "sources": [
+    { "org": "NASA Glenn Research Center — Rocket Thrust", "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust/" },
+    { "org": "NASA Science — Basics of Space Flight Ch. 3-2", "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/" }
+  ],
+  "verifiedClaims": [
+    "Surrounding air is NOT required for rocket thrust.",
+    "Newton's Third Law / Conservation of Momentum: expelling exhaust mass backward produces equal and opposite forward thrust.",
+    "Conventional chemical rockets carry both fuel and an onboard oxidizer (distinct from air-breathing aircraft jets).",
+    "Newton's First Law (inertia): after engine shutdown in space, a spacecraft continues moving unless external forces (e.g., gravity) alter its velocity."
+  ],
+  "misconceptionsAvoided": [
+    "Rejected inverted-plume s08 FLUX.2 keyframe that contradicted nozzle thrust physics.",
+    "Qualified onboard oxidizer explicitly for 'conventional chemical rockets'.",
+    "Depicts gravity-curved orbital path (s10) rather than claiming gravity vanishes in space.",
+    "Restrained non-diegetic audio in vacuum (launch roar restricted strictly to atmospheric launch s01)."
+  ]
+}

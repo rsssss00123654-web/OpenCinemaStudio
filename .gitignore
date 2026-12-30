@@ -1,0 +1,51 @@
+# Secrets & credentials (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+kaggle.json
+hosts.yml
+.ssh/
+.kaggle/
+.config/
+
+# Dependencies & virtual environments
+node_modules/
+**/node_modules/
+.venv/
+.venv-*/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# AI models, checkpoints & caches
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+.cache/
+assets/cache/
+**/el_cache/
+**/tts_cache/
+
+# Generated media, renders & backups
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.flac
+*.tar.gz
+*.zip
+.backups/
+projects/*/out/
+projects/*/gen/
+tmp/
+*.log

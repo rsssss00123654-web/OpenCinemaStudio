@@ -1,0 +1,20 @@
+{
+  "description": "Reusable Hindi-English technical pronunciation guide for ElevenLabs V4 / Gemini TTS",
+  "entries": {
+    "turbofan": "टर्बोफैन",
+    "bypass": "बायपास",
+    "compressor": "कंप्रेसर",
+    "combustion chamber": "कम्बशन चैंबर",
+    "turbine": "टर्बाइन",
+    "thrust": "थ्रस्ट",
+    "nozzle": "नॉज़ल",
+    "nacelle": "नेसेल",
+    "lithography": "लिथोग्राफी",
+    "nanometer": "नैनोमीटर",
+    "vacuum": "वैक्यूम",
+    "plasma": "प्लाज़्मा",
+    "multilayer": "मल्टीलेयर",
+    "wafer": "वेफर",
+    "transistor": "ट्रांजिस्टर"
+  }
+}

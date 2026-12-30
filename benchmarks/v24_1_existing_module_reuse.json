@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "24.1.0",
+  "reusedWithoutRewrite": [
+    "core/runtime/materials-pbr.js (extended with 9 presets + createMaterialRegistry)",
+    "core/runtime/lighting-rigs.js (extended with 10 canonical presets + reused createContactShadow)",
+    "core/runtime/camera-director.js",
+    "core/render/server.mjs",
+    "core/render/browser.mjs",
+    "core/render/render-video.mjs",
+    "core/render/readcheck.mjs",
+    "core/render/backend-manager.mjs",
+    "core/render/colab/colab-client.mjs",
+    "core/render/colab/colab-runner.mjs",
+    "core/render/kaggle/kaggle-client.mjs",
+    "core/render/kaggle/nvidia-icd-bootstrap.py",
+    "core/render/kaggle/adaptive-pool.py",
+    "core/render/kaggle/capture-pipeline.py",
+    "core/audio/elevenlabs_tts.py (reused cached George narration, 0 new credits)",
+    "core/audio/mix_master.py (reused -14.0 LUFS master_mix.wav)",
+    "core/audio/synth_audio.py",
+    "three@0.170.0 + RoomEnvironment.js",
+    "projects/ai-chip-tech-explainer-v24/gen/out/shot01_hook.mp4 (cache hit)",
+    "projects/ai-chip-tech-explainer-v24/gen/out/shot06_final.mp4 (cache hit)"
+  ],
+  "newAdditiveModules": [
+    "core/cache/content-cache-v24-1.mjs",
+    "core/production/visual-director-v24-1.mjs",
+    "core/production/v24-1-cli.mjs",
+    "core/runtime/composition-engine-v24-1.js",
+    "core/qc/scientific-validator-v24-1.mjs",
+    "core/qc/qc-v2-v24-1.mjs",
+    "core/tests/studio-v24-1.test.mjs"
+  ],
+  "newNpmDependenciesAdded": 0,
+  "newLargeModelsDownloaded": 0
+}

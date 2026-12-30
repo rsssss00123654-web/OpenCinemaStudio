@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "24.1.0",
+  "file": "$HOME/explainer-video/projects/submarine-internet-documentary-v24-3/out/submarine-internet-hindi-v24-3-9x16-1080p.mp4",
+  "fileBytes": 26006213,
+  "objectivePass": true,
+  "checks": {
+    "resolutionOk": true,
+    "fpsOk": true,
+    "codecH264Ok": true,
+    "pixFmtYuv420pOk": true,
+    "bt709Tagged": true,
+    "audioPresent": true,
+    "avSyncOk": true,
+    "durationOk": true,
+    "loudnessOk": true,
+    "noClippingOk": true,
+    "noBlackFrames": true,
+    "noLongFreezes": true,
+    "noUnexpectedBlackBars": true
+  },
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "nbFrames": 1932,
+    "videoDurationSec": 64.397,
+    "audioDurationSec": 64.4,
+    "avMismatchSec": 0.003,
+    "bitrateBps": 3230585,
+    "colorPrimaries": "bt709",
+    "colorTransfer": "bt709",
+    "colorSpace": "bt709",
+    "integratedLufs": -14,
+    "lraLu": 2.3,
+    "truePeakDbfs": -1.1,
+    "blackEvents": 0,
+    "freezeEvents": 0,
+    "dominantCrop": "crop=1080:1920:0:0"
+  },
+  "subjectiveReviewStatus": "HUMAN_VISUAL_INSPECTION_REQUIRED",
+  "disclaimer": "Automated QC V2 validates technical container, signal, and temporal invariants only — it CANNOT assign subjective visual quality scores."
+}

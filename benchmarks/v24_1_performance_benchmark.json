@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "24.1.0",
+  "comparisonBasis": "Same 1080x1920, 30 FPS, 963 exact frames, 32.100s duration, identical George Hindi narration (-14.0 LUFS).",
+  "v24BaselineMeasured": {
+    "endToEndWallClockApproxSec": 2557,
+    "endToEndBreakdown": {
+      "kaggleQueueProbeSec": 370.0,
+      "colabT4ActiveSessionSec": 1531.0,
+      "localCpuRenderSec": 444.3,
+      "middleS2S5RenderSec": 387.4,
+      "overlayRebuildAndCompositeSec": 141.0,
+      "elevenLabsTtsSec": 18.0
+    },
+    "elevenLabsBillableChars": 397,
+    "gpuCostUsd": 0.0,
+    "outputBytes": 12458537
+  },
+  "v24_1Measured": {
+    "kaggleQueueProbeSec": 0.0,
+    "colabT4ActiveSessionSec": 0.0,
+    "modelDownloadSec": 0.0,
+    "elevenLabsTtsSec": 0.0,
+    "elevenLabsBillableChars": 0,
+    "cacheHits": 3,
+    "localRenderScriptTotalSec": 543.49,
+    "localRenderBreakdown": {
+      "debugCompAndMicroBenchIncludedSec": 72.59,
+      "middleS2S5_724f_2workersSec": 412.7,
+      "middleFps": 1.75,
+      "rgbaOverlays_239pngs_parallelSec": 58.2
+    },
+    "controlledSubBench_16heavyS5Frames": {
+      "oneWorkerWarmSec": 19.73,
+      "oneWorkerFps": 0.81,
+      "twoWorkerInclLoadSec": 39.17,
+      "twoWorkerFps": 0.41,
+      "lesson": "CPU SwiftShader saturates all 4 vCPUs in 1 browser; 1 worker beats 2 workers locally."
+    },
+    "gpuCostUsd": 0.0,
+    "outputBytesApprox": 13653487
+  },
+  "honestTargetAssessment": {
+    "endToEndWarmCacheWallClockSpeedup": "~4.0x faster end-to-end vs cold V24 (~10.5 min warm local incl. benchmark & composite vs ~42.6 min cold V24 incl. Kaggle+Colab)",
+    "deterministicCpuRenderOnlySpeedup": "0.94x (412.7s 2w vs 387.4s 1w — CPU SwiftShader contention + higher V24.1 geometry detail: 169 BGA balls, 48 SMDs, 12-layer HBM, 16 conduits, full carrier board)",
+    "aspirationalTargetsNote": "FAST (2-4m) and BALANCED (4-7m) warm goals require verified hardware GPU rendering (e.g. Tesla T4, 14-26 FPS proven in V4) rather than CPU SwiftShader."
+  }
+}

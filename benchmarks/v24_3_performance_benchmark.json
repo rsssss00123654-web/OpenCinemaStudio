@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "24.3.0",
+  "project": "submarine-internet-documentary-v24-3",
+  "gpu": "NVIDIA Tesla T4 (GPU-83f49e3d-fe2c-e883-7108-276cc463cfa7)",
+  "stages": {
+    "stageA_flux2_qwen3_encoder_bf16": {
+      "prompts": 5,
+      "totalSec": 132.32,
+      "peakAllocMb": 7998.3
+    },
+    "stageB_flux2_klein_4b_fp16": {
+      "keyframes": 5,
+      "resolution": "576x1024",
+      "totalSec": 73.64,
+      "perImageSec": {
+        "s01_phone_journey": 5.76,
+        "s03_ocean_descent": 4.65,
+        "s04_seabed_cable": 4.70,
+        "s08_cable_ship": 4.70,
+        "s10_landing_station": 4.73
+      },
+      "peakAllocMb": 8954.6
+    },
+    "stageC_t5_xxl_encoder_bf16": {
+      "prompts": 3,
+      "totalSec": 140.32,
+      "peakAllocMb": 9172.6
+    },
+    "stageD_ltx_video_2b_098_fp16": {
+      "clips": 3,
+      "resolution": "512x768",
+      "numFramesEach": 97,
+      "downloadSec": 67.78,
+      "loadSec": 29.53,
+      "perClipInferSec": {
+        "s03_ocean_descent": 18.08,
+        "s04_seabed_cable": 17.30,
+        "s08_cable_ship": 17.41
+      },
+      "peakAllocMb": 8551.2
+    },
+    "stageE_threejs_vulkan_webgl2_nvenc": {
+      "deterministicShots": 8,
+      "detFrames": 1595,
+      "shotsWallSec": 106.69,
+      "effectiveDetFps": 14.95,
+      "rgbaOverlaySec": 72.18,
+      "stageTotalSec": 231.0,
+      "perShot": {
+        "s01_phone_journey": { "frames": 138, "sec": 20.72, "fps": 6.66 },
+        "s02_global_network": { "frames": 246, "sec": 34.23, "fps": 7.19 },
+        "s05_optical_fiber": { "frames": 245, "sec": 29.96, "fps": 8.18 },
+        "s06_cable_cutaway": { "frames": 245, "sec": 27.33, "fps": 8.96 },
+        "s07_optical_repeater": { "frames": 220, "sec": 29.62, "fps": 7.43 },
+        "s09_deployment": { "frames": 49, "sec": 7.36, "fps": 6.66 },
+        "s10_landing_station": { "frames": 182, "sec": 27.03, "fps": 6.73 },
+        "s11_connected_world": { "frames": 270, "sec": 26.37, "fps": 10.24 }
+      }
+    }
+  },
+  "finalAssembly": {
+    "outputFile": "projects/submarine-internet-documentary-v24-3/out/submarine-internet-hindi-v24-3-9x16-1080p.mp4",
+    "fileBytes": 26006213,
+    "frames": 1932,
+    "durationSec": 64.40,
+    "audioLufs": -14.0,
+    "truePeakDbfs": -1.1
+  }
+}
