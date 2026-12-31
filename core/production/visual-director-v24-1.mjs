@@ -213,3 +213,96 @@ export function planIncrementalBuild(prevShots = [], nextShots = [], { existingF
     actions: plan,
   };
 }
+
+/**
+ * V24.6 Anti-Repetition & Visual Storytelling Auditor.
+ * Detects consecutive or excessive repeats of hero assets, camera modes, shot scales,
+ * backgrounds, motion patterns, or text layouts — while allowing justified repeats
+ * when the shot explains a genuinely different concept (`conceptChanged: true`).
+ */
+export function auditShotRepetition(shots = [], { maxConsecutiveSameCamera = 1, maxConsecutiveSameScale = 2, maxAssetRatio = 0.45 } = {}) {
+  const warnings = [];
+  const assetCounts = {};
+  let camRun = 1;
+  let scaleRun = 1;
+
+  for (let i = 0; i < shots.length; i++) {
+    const cur = shots[i];
+    const hero = cur.heroAsset || cur.visualSubject || null;
+    if (hero) assetCounts[hero] = (assetCounts[hero] || 0) + 1;
+
+    if (i > 0) {
+      const prev = shots[i - 1];
+      const sameConcept = !cur.conceptChanged && (cur.narrativePurpose === prev.narrativePurpose);
+      const curCam = cur.camera?.mode || cur.cameraMode || null;
+      const prevCam = prev.camera?.mode || prev.cameraMode || null;
+      if (curCam && curCam === prevCam) {
+        camRun++;
+        if (camRun > maxConsecutiveSameCamera) {
+          warnings.push({
+            code: "REPEATED_CAMERA_MODE",
+            shotId: cur.id,
+            prevShotId: prev.id,
+            detail: `Camera mode "${curCam}" repeated ${camRun} consecutive shots`,
+          });
+        }
+      } else {
+        camRun = 1;
+      }
+
+      const curScale = cur.shotScale || null;
+      const prevScale = prev.shotScale || null;
+      if (curScale && curScale === prevScale) {
+        scaleRun++;
+        if (scaleRun > maxConsecutiveSameScale) {
+          warnings.push({
+            code: "REPEATED_SHOT_SCALE",
+            shotId: cur.id,
+            detail: `Shot scale "${curScale}" held ${scaleRun} consecutive shots`,
+          });
+        }
+      } else {
+        scaleRun = 1;
+      }
+
+      if (cur.background && prev.background && cur.background === prev.background && sameConcept) {
+        warnings.push({
+          code: "REPEATED_BACKGROUND_SAME_CONCEPT",
+          shotId: cur.id,
+          detail: `Background "${cur.background}" repeated without concept change`,
+        });
+      }
+      if (cur.textLayout && prev.textLayout && cur.textLayout === prev.textLayout) {
+        warnings.push({
+          code: "REPEATED_TEXT_LAYOUT",
+          shotId: cur.id,
+          detail: `Text layout "${cur.textLayout}" repeated consecutively`,
+        });
+      }
+    }
+  }
+
+  for (const [asset, count] of Object.entries(assetCounts)) {
+    const ratio = shots.length ? count / shots.length : 0;
+    if (shots.length >= 5 && ratio > maxAssetRatio) {
+      const justified = shots.filter((s) => (s.heroAsset || s.visualSubject) === asset && s.conceptChanged).length;
+      if (justified < Math.floor(count / 2)) {
+        warnings.push({
+          code: "EXCESSIVE_HERO_REUSE",
+          heroAsset: asset,
+          count,
+          ratio: Number(ratio.toFixed(2)),
+          detail: `Hero "${asset}" appears in ${count}/${shots.length} shots (${Math.round(ratio * 100)}%) without enough distinct concepts`,
+        });
+      }
+    }
+  }
+
+  return {
+    ok: warnings.length === 0,
+    totalShots: shots.length,
+    uniqueHeroAssets: Object.keys(assetCounts).length,
+    warningCount: warnings.length,
+    warnings,
+  };
+}

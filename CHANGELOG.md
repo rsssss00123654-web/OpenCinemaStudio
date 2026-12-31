@@ -1,5 +1,15 @@
 # Changelog
 
+## v24.6 (2026-12-31) — Asset-First Cinematic Intelligence & GPS Documentary Validation
+- Extended `core/assets/asset-registry.mjs` with `ASSET_PRIORITY_ORDER`, `selectBestAsset()`, and 4 new categories (`space_environments`, `satellites`, `consumer_electronics`, `scientific_diagrams`).
+- Added reusable photorealistic Earth & space preset (`core/runtime/earth-space-preset.js`): CC-BY 4.0 NASA Blue Marble day/night/clouds/specular maps, soft twilight terminator, Fresnel Rayleigh atmosphere rim, circular sprite starfield, orbital rings, and `latLonToVec3()`.
+- Added reusable scientific motion graphics kit (`core/runtime/scientific-mg-v24-6.js`): one-way wavefront pulses, range lines, 3D trilateration spheres, high-contrast scientific pill badges, and atomic-vs-quartz clock bias widget.
+- Added Blender 4.5.18 LTS GPS Block III-inspired hero satellite builder (`core/render/blender/build_gps_satellite_glb.py`, pure NumPy texture generation — crinkled gold MLI Kapton foil, recessed radiator louvers, 3-panel silicon solar wings, 12-element helical L-band array with gold RF rings).
+- Extended `core/production/visual-director-v24-1.mjs` with `auditShotRepetition(shots)` and `core/production/prompt-intelligence-v24-3.mjs` with `zeroAiTextEnforcement`, `cameraTrajectory`, `temporalConsistency`, and `scientificConstraints`.
+- Extended `core/qc/visual-critic-v24-4.py` with `--sequence` inter-frame similarity, black/frozen frame, and flicker jump detection (keeping `UNAVAILABLE_NO_VLM_LOADED` strictly honest).
+- Added `core/tests/studio-v24-6.test.mjs` (**99/99 standalone tests passing**).
+- Validated production end-to-end on `gps-technology-documentary-v24-6` (13 shots, `139.53s`, `4,186` frames, **`19.94 FPS` sustained on Kaggle Tesla T4 Vulkan WebGL2 + `h264_nvenc`**, ElevenLabs V4 Hindi `Alice`, `810` credits billed, `-14.1 LUFS`, `-1.6 dBFS`, `0` black / `0` frozen / `0` SRT overlaps). Production media kept strictly outside Git.
+
 ## v24.5.1 (2026-12-31) — Standalone Repository Stabilization
 - Added centralized configurable path resolver (`core/config/paths.mjs`) supporting `OCS_CONFIG_DIR`, `OCS_DATA_ROOT`, `OCS_ASSETS_DIR`, `OCS_CACHE_DIR`, `OCS_MODEL_CACHE_DIR`, `OCS_RENDER_CACHE_DIR`, `OCS_PROJECTS_DIR`, `OCS_REPORTS_DIR`, `OCS_TEMP_DIR`, `OCS_GPU_ARTIFACTS_DIR`, and `OCS_ALIGN_PYTHON`.
 - Added safe environment validator (`core/scripts/validate-env.mjs`, `npm run doctor` / `npm run doctor:gpu`) without printing credentials.

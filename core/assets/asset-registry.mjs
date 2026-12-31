@@ -73,7 +73,58 @@ export const ASSET_CATEGORIES = Object.freeze([
   "forests",
   "character_environments",
   "product_photography",
+  // V24.6 Space & Scientific Categories
+  "space_environments",
+  "satellites",
+  "consumer_electronics",
+  "scientific_diagrams",
 ]);
+
+/**
+ * V24.6 Asset-First Priority Order (lower rank = preferred).
+ */
+export const ASSET_PRIORITY_ORDER = Object.freeze([
+  "existing_reusable",
+  "verified_public_domain",
+  "blender_authored",
+  "reference_driven_procedural",
+  "ai_generated",
+]);
+
+/**
+ * Selects the highest-priority valid candidate asset matching requirements.
+ * Never selects an asset with unverified/forbidden license or missing source.
+ */
+export function selectBestAsset(candidates = [], { category = null, engine = null, requireRedistributable = false } = {}) {
+  const rank = (origin) => {
+    const idx = ASSET_PRIORITY_ORDER.indexOf(origin);
+    return idx >= 0 ? idx : ASSET_PRIORITY_ORDER.length;
+  };
+  const eligible = [];
+  const rejected = [];
+  for (const c of candidates) {
+    const reasons = [];
+    if (category && c.category !== category) reasons.push("category_mismatch");
+    if (engine && Array.isArray(c.supportedEngines) && !c.supportedEngines.includes(engine)) {
+      reasons.push(`engine_unsupported:${engine}`);
+    }
+    const lic = String(c.license || "").toUpperCase();
+    const licOk = ALLOWED_COMMERCIAL_LICENSES.some((l) => lic.includes(l.toUpperCase())) || lic.startsWith("PROCEDURAL-");
+    if (!licOk) reasons.push(`license_unverified:${c.license || "none"}`);
+    if (requireRedistributable && c.redistributionAllowed === false) reasons.push("redistribution_forbidden");
+    if (!c.sourceUrl && !c.filePath && !c.isProcedural) reasons.push("missing_source_provenance");
+    if (reasons.length) rejected.push({ id: c.id || null, reasons });
+    else eligible.push({ ...c, priorityRank: rank(c.assetOrigin) });
+  }
+  eligible.sort((a, b) => a.priorityRank - b.priorityRank);
+  return {
+    selected: eligible[0] || null,
+    selectedOrigin: eligible[0]?.assetOrigin || null,
+    candidateCount: candidates.length,
+    eligibleCount: eligible.length,
+    rejected,
+  };
+}
 
 export function validateQualityAssetEntry(entry = {}) {
   const required = [

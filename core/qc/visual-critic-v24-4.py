@@ -141,17 +141,78 @@ def build_repair_plan(critic_report: dict, shot_id: str, attempt: int = 1, max_a
         "actions": actions,
     }
 
+def inspect_sequence(image_paths: list[str], *, sim_threshold: float = 0.96, black_luma_limit: float = 6.0, freeze_diff_limit: float = 0.35):
+    """
+    V24.6 sequence-level checks across sampled preview frames or shots:
+    - inter-frame similarity / repeated composition
+    - black frames & frozen consecutive frames
+    - temporal flicker heuristic (mean luma jumps)
+    """
+    if not image_paths:
+        return {"ok": False, "error": "empty_sequence"}
+    prev_arr = None
+    prev_hist = None
+    prev_luma = None
+    repeated_pairs = []
+    black_frames = []
+    frozen_pairs = []
+    flicker_jumps = []
+
+    for idx, p in enumerate(image_paths):
+        arr = np.asarray(Image.open(p).convert("RGB").resize((270, 480)), dtype=np.float32)
+        luma = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
+        ml = float(luma.mean())
+        if ml < black_luma_limit:
+            black_frames.append({"index": idx, "image": str(p), "meanLuma": round(ml, 2)})
+
+        hist, _ = np.histogram(luma, bins=32, range=(0, 256), density=False)
+        hist = hist.astype(np.float32)
+        hist /= (np.linalg.norm(hist) + 1e-6)
+
+        if prev_arr is not None:
+            mad = float(np.mean(np.abs(arr - prev_arr)))
+            cos_sim = float(np.dot(hist, prev_hist))
+            if mad < freeze_diff_limit:
+                frozen_pairs.append({"a": image_paths[idx - 1], "b": p, "meanAbsDiff": round(mad, 3)})
+            if cos_sim >= sim_threshold and mad < 8.5:
+                repeated_pairs.append({"a": image_paths[idx - 1], "b": p, "histCosine": round(cos_sim, 4), "meanAbsDiff": round(mad, 2)})
+            if abs(ml - prev_luma) > 55.0:
+                flicker_jumps.append({"index": idx, "image": p, "lumaJump": round(ml - prev_luma, 2)})
+
+        prev_arr, prev_hist, prev_luma = arr, hist, ml
+
+    return {
+        "schemaVersion": "24.6.0",
+        "frameCount": len(image_paths),
+        "ok": len(black_frames) == 0 and len(frozen_pairs) == 0,
+        "blackFrames": black_frames,
+        "frozenPairs": frozen_pairs,
+        "repeatedCompositionPairs": repeated_pairs,
+        "flickerJumps": flicker_jumps,
+        "modelAssisted": {
+            "status": "UNAVAILABLE_NO_VLM_LOADED",
+            "note": "Semantic and aesthetic judgment requires human visual review.",
+        },
+        "humanReviewRequired": True,
+    }
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--image", required=True)
+    ap.add_argument("--image", default=None)
+    ap.add_argument("--sequence", nargs="*", default=None)
     ap.add_argument("--shot-id", default="shot")
     ap.add_argument("--config-json", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    cfg = json.loads(Path(args.config_json).read_text()) if args.config_json else {}
-    rep = inspect_frame(args.image, label_checks=cfg.get("labelChecks"), screen_roi=cfg.get("screenRoi"))
-    plan = build_repair_plan(rep, args.shot_id, attempt=cfg.get("attempt", 1), max_attempts=cfg.get("maxAttempts", 2))
-    out_doc = {"report": rep, "repairPlan": plan}
+    if args.sequence:
+        out_doc = {"sequenceReport": inspect_sequence(args.sequence)}
+    elif args.image:
+        cfg = json.loads(Path(args.config_json).read_text()) if args.config_json else {}
+        rep = inspect_frame(args.image, label_checks=cfg.get("labelChecks"), screen_roi=cfg.get("screenRoi"))
+        plan = build_repair_plan(rep, args.shot_id, attempt=cfg.get("attempt", 1), max_attempts=cfg.get("maxAttempts", 2))
+        out_doc = {"report": rep, "repairPlan": plan}
+    else:
+        raise SystemExit("Pass --image <path> or --sequence <p1> <p2> ...")
     txt = json.dumps(out_doc, indent=2)
     if args.out:
         Path(args.out).write_text(txt)

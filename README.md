@@ -1,4 +1,4 @@
-# OpenCinemaStudio (V24.5.1)
+# OpenCinemaStudio (V24.6)
 
 **OpenCinemaStudio** is an open-source, **hybrid AI video production framework** combining deterministic 3D/2D code rendering (`Three.js`, `Canvas`, `Blender 4.5 LTS Cycles`), generative visual/motion models (`FLUX.2-klein-4B`, `LTX-Video 2B`), neural voice-first TTS (`ElevenLabs V4`, `Gemini TTS`, `edge-tts`), automated quality control (`QC V2`, `Temporal QC`, `Visual Critic`), and cloud GPU orchestration (`Kaggle` / `Colab` Tesla T4).
 
@@ -58,6 +58,7 @@ OpenCinemaStudio builds directly upon [**doorlessai/explainer-video**](https://g
 | V24.3 | Submarine Internet (11 shots) | `1,595f` | `14.95 FPS` |
 | V24.4 | Volcano Geological PBR V3 (12 shots) | `1,659f` | `12.03 FPS` |
 | **V24.5** | **Rocket Thrust in Vacuum (Route D GLB + 2K HDRI)** | **`2,136f`** | **`15.52 FPS`** |
+| **V24.6** | **GPS Documentary (2K Earth PBR + Blender GPS GLB + Trilateration)** | **`4,186f`** | **`19.94 FPS`** |
 
 *(Workloads differ in shader and asset complexity; figures are historical measurements, not guaranteed speeds.)*
 
@@ -77,7 +78,7 @@ python3 -m pip install -r requirements-core.txt
 # Validate environment without exposing credentials
 npm run doctor
 
-# Run all 95 standalone unit tests (zero external workspace, zero GPU, zero paid APIs)
+# Run all 99 standalone unit tests (zero external workspace, zero GPU, zero paid APIs)
 npm run test:standalone
 
 # Dual-aspect readcheck smoke test (16:9 and 9:16)

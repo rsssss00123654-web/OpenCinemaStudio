@@ -55,8 +55,14 @@ export function compileShotPromptsV243(shot, { visualBible = {}, fps = 30, resol
     subjectMotion: shot.subjectMotion || "",
     backgroundMotion: shot.backgroundMotion || "",
     repairRules: shot.repairRules || { maxRetries: 2, allowedLayers: ["prompts", "geometry", "materials", "lighting", "composition", "editing"] },
-    promptVersion: shot.promptVersion || "v24.4.1",
+    promptVersion: shot.promptVersion || "v24.6.0",
     revisionReason: shot.revisionReason || null,
+    // V24.6 explicit deterministic-text & scientific separation
+    zeroAiTextEnforcement: shot.zeroAiTextEnforcement !== false,
+    scientificConstraints: shot.scientificConstraints || [],
+    cameraTrajectory: shot.cameraTrajectory || shot.cameraMovement || "controlled_push_in",
+    temporalConsistency: shot.temporalConsistency || "locked_geometry_and_lighting",
+    startEndComposition: shot.startEndComposition || null,
   };
 
   // Engine-specific compiled payload (strict separation!)
@@ -101,7 +107,7 @@ export function compileShotPromptsV243(shot, { visualBible = {}, fps = 30, resol
       steps: 8,
       guidanceScale: 1.0,
       usesSeparateNegativePrompt: true,
-      motionPrompt: `${shot.motionInstruction || shot.cameraMovement}. Stable geometry of ${shot.subject}, consistent ${shot.environment}, restrained physically plausible motion, no sudden rotation or warping.`,
+      motionPrompt: `${shot.motionInstruction || shot.cameraMovement}. Trajectory: ${base.cameraTrajectory}. Temporal consistency: ${base.temporalConsistency}. Stable geometry of ${shot.subject}, consistent ${shot.environment}, controlled speed, no sudden rotation or warping.`,
       negativePrompt: (shot.negativeConstraints || [
         "text", "watermark", "logo", "subtitles", "warped geometry", "flicker",
         "shaky handheld jitter", "cartoon CGI look", "deformed equipment", "unrealistic lasers",
