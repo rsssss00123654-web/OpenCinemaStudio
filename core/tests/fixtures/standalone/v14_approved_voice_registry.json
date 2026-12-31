@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "14.0.0",
+  "fixture": true,
+  "approvalStatus": "HUMAN_LISTENING_APPROVED",
+  "approvedProfiles": [
+    {
+      "id": "brian",
+      "name": "Brian",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "role": "emotional_father",
+      "model": "eleven_v4"
+    },
+    {
+      "id": "alice",
+      "name": "Alice",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "role": "female_dialogue",
+      "model": "eleven_v4"
+    },
+    {
+      "id": "chris",
+      "name": "Chris",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "role": "sarcastic_comedy",
+      "model": "eleven_v4"
+    },
+    {
+      "id": "george",
+      "name": "George",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "role": "historical_storytelling",
+      "model": "eleven_v4"
+    }
+  ],
+  "creditGuardPolicy": {
+    "lastAuditionReportedCost": 316,
+    "allowSilentEdgeFallback": false
+  }
+}

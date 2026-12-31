@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 import { listV12Environments, LIGHTING_MOODS_V12 } from "../assets/environment-library-v12.mjs";
 import { buildProductionTimelineFromScript } from "../production/cinematic-director-v12.mjs";
 import { FINGER_PRESETS } from "../runtime/skeletal-ik-v12.js";
@@ -44,8 +46,14 @@ test("V12 Finger presets expose all 5 fingers for natural object grip", () => {
 });
 
 test("V12 Village film assets and audio master mix exist cleanly", () => {
-  assert.ok(fs.existsSync("projects/indian-village-doc-v12/index.html"));
-  assert.ok(fs.existsSync("projects/indian-village-doc-v12/village_set.js"));
-  assert.ok(fs.existsSync("projects/indian-village-doc-v12/audio/master_mix.wav"));
-  assert.ok(fs.existsSync("projects/indian-village-doc-v12/audio/timeline.json"));
+  const paths = getPaths();
+  const base = resolveFirstExisting([
+    path.join(paths.projectsDir, "indian-village-doc-v12"),
+    path.join(paths.fixturesDir, "v12-village"),
+  ]);
+  assert.ok(base, "V12 project dir or standalone fixture must exist");
+  assert.ok(fs.existsSync(path.join(base, "index.html")));
+  assert.ok(fs.existsSync(path.join(base, "village_set.js")));
+  assert.ok(fs.existsSync(path.join(base, "master_mix.wav")) || fs.existsSync(path.join(base, "audio/master_mix.wav")));
+  assert.ok(fs.existsSync(path.join(base, "timeline.json")) || fs.existsSync(path.join(base, "audio/timeline.json")));
 });

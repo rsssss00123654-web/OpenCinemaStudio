@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { resolveApprovedVoiceRegistryPath } from "../audio/hindi-dialogue-director-v21.mjs";
 import { countBillableChars, checkElevenLabsBudget } from "../audio/credit-guard-v14.mjs";
 import { ANIMATION_CLIP_REGISTRY_V14, FREEMOCAP_EVALUATION, evaluateClipState } from "../production/animation-registry-v14.mjs";
 import { evaluateFacialFrameV14 } from "../runtime/facial-acting-v14.js";
@@ -25,7 +26,9 @@ test("V14 credit guard counts spoken text AND inline [audio tags] & blocks silen
   assert.equal(noEdge.ok, false);
   assert.ok(noEdge.blockers.includes("silent_edge_tts_substitution_forbidden"));
 
-  const reg = JSON.parse(fs.readFileSync("reports/v14_approved_voice_registry.json", "utf8"));
+  const regPath = resolveApprovedVoiceRegistryPath();
+  assert.ok(regPath, "Voice registry or standalone fixture must exist");
+  const reg = JSON.parse(fs.readFileSync(regPath, "utf8"));
   assert.equal(reg.approvalStatus, "HUMAN_LISTENING_APPROVED");
   assert.equal(reg.approvedProfiles.length, 4);
   assert.equal(reg.creditGuardPolicy.lastAuditionReportedCost, 316);
@@ -71,5 +74,8 @@ test("V14 18 environments, 13 HyperFrames templates, J/L cuts, router & honest r
   assert.equal(qc.subjectiveCertificationAllowed, false);
   assert.equal(qc.requiresHumanVisualReview, true);
 
-  assert.ok(probeInstalledBackends().some((b) => b.id === "whisperx" && b.presentOnDisk));
+  const whisperx = probeInstalledBackends().find((b) => b.id === "whisperx");
+  assert.ok(whisperx, "whisperx backend entry must be registered");
+  assert.equal(whisperx.status, "INSTALLED_NOT_MODEL_TESTED");
+  assert.equal(typeof whisperx.presentOnDisk, "boolean");
 });

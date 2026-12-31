@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { createJobManifest } from "../render/gpu-job-controller-v11.mjs";
 import {
   GPU_FALLBACK_POLICY_DEFAULTS,
@@ -123,7 +125,11 @@ test("5. Duplicate active job submission is prevented & CPU tasks route locally"
   assert.equal(verifyGpuTelemetry({ cudaAvailable: true, vramMbPerGpu: 15000, physicalDeviceIds: ["GPU-0", "GPU-0"], dualUtilizationVerified: false }, { requestedGpus: 2 }).dualGpuVerified, false);
 
   testLog.push({ case: "duplicate_blocked_cpu_routed_dual_gpu_honesty", status: "PASS" });
-  fs.writeFileSync("reports/v18_gpu_scheduler_tests.json", JSON.stringify({
+  const outPath = process.env.OCS_WRITE_TEST_REPORTS
+    ? path.join(process.env.OCS_REPORTS_DIR || "reports", "v18_gpu_scheduler_tests.json")
+    : path.join(os.tmpdir(), "ocs-v18-gpu-scheduler-tests.json");
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify({
     schemaVersion: "18.0.0",
     mode: "offline_mocked_dry_run",
     realGpuSessionsLaunched: 0,

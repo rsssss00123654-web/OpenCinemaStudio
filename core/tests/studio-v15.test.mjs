@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 import { countBillableChars, checkElevenLabsBudget } from "../audio/credit-guard-v14.mjs";
 import { normalizeDevanagari, buildSharedVisemeTrack, sampleVisemeAt, buildSafeHindiSubtitles } from "../audio/hindi-viseme-pipeline-v15.mjs";
 import { validateIngestedAsset } from "../assets/media-ingest-v15.mjs";
@@ -44,11 +47,17 @@ test("V15 Hindi viseme pipeline supports bilabials, coarticulation, English & sa
 });
 
 test("V15 media ingest probes real local PNGs and enforces provenance", () => {
-  const bad = validateIngestedAsset({ filePath: "projects/studio-v14-stills/hyperframes_hindi_title.png" });
+  const paths = getPaths();
+  const samplePng = resolveFirstExisting([
+    path.join(paths.projectsDir, "studio-v14-stills/hyperframes_hindi_title.png"),
+    path.join(paths.fixturesDir, "synthetic_title_1280x720.png"),
+  ]);
+  assert.ok(samplePng, "Sample 1280px PNG or standalone fixture must exist");
+  const bad = validateIngestedAsset({ filePath: samplePng });
   assert.equal(bad.ok, false);
   assert.ok(bad.issues.length >= 3);
   const ok = validateIngestedAsset({
-    filePath: "projects/studio-v14-stills/hyperframes_hindi_title.png",
+    filePath: samplePng,
     source: "local_hyperframes_v14",
     creator: "explainer-video",
     license: "CC0-1.0",
@@ -67,5 +76,13 @@ test("V15 master CLI supports plan/inspect/estimate/prepare and blocks render by
   const r = runStudioV15(["render"]);
   assert.equal(r.ok, false);
   assert.equal(r.refused, true);
-  assert.ok(fs.existsSync("projects/studio-v15-stills/preproduction_review.html"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ocs-v15-prep-"));
+  try {
+    const outHtml = path.join(tmpDir, "preproduction_review.html");
+    const prep = runStudioV15(["prepare", "--out", outHtml]);
+    assert.equal(prep.ok, true);
+    assert.ok(fs.existsSync(outHtml) && fs.statSync(outHtml).size > 500);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

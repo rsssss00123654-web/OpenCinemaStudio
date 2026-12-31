@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "24.5.1",
+  "description": "Example external asset manifest for OpenCinemaStudio. Download only assets required for the current production; verify license, attribution, and SHA-256 before use.",
+  "assets": [
+    {
+      "id": "example_polyhaven_pbr",
+      "category": "pbr_material",
+      "sourceUrl": "https://polyhaven.com/a/metal_plate",
+      "license": "CC0-1.0",
+      "attribution": "Poly Haven (CC0 — no attribution required)",
+      "redistributionAllowed": true,
+      "resolution": "1k",
+      "polygonCount": 0,
+      "fileSizeBytes": 0,
+      "supportedEngines": ["threejs", "blender"],
+      "cacheLocation": "${OCS_CACHE_DIR}/polyhaven/textures/metal_plate/1k",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+      "scientificAccuracyNotes": "Generic industrial metal texture; verify scale before technical close-ups."
+    }
+  ]
+}

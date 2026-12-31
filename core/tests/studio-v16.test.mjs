@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 import { evaluateVisualAcceptanceV16 } from "../qc/visual-acceptance-gate-v16.mjs";
 import { createCharacterBibleEntry, createShotSpecV16 } from "../production/image-first-pipeline-v16.mjs";
 
@@ -32,5 +34,10 @@ test("V16 character bible enforces non-commercial InsightFace warning and shot s
   const shot = createShotSpecV16({ shotId: "s01", subject: "Raju", action: "looks out over courtyard", characterRefs: [ch.id], environmentRef: "indian_village_courtyard" });
   assert.equal(shot.approvedForI2V, false);
   assert.ok(shot.negativeConstraints.includes("floating shoes"));
-  assert.ok(fs.existsSync("projects/studio-v16-stills/v16_shoes02_walk_fixed.png"));
+  const paths = getPaths();
+  const sampleImg = resolveFirstExisting([
+    path.join(paths.projectsDir, "studio-v16-stills/v16_shoes02_walk_fixed.png"),
+    path.join(paths.fixturesDir, "synthetic_title_1280x720.png"),
+  ]);
+  assert.ok(sampleImg && fs.existsSync(sampleImg), "V16 sample PNG or standalone fixture must exist");
 });

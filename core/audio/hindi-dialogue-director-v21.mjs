@@ -6,6 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 
 export const APPROVED_VOICE_REGISTRY_PATH = "reports/v14_approved_voice_registry.json";
 
@@ -18,8 +19,20 @@ export function normalizeHindiNumeralsForSpeech(text = "") {
   return String(text || "").replace(/\b(10|[0-9])\b/g, (m) => DIGIT_WORDS_HI[m] || m);
 }
 
-export function loadApprovedVoiceRegistryV21() {
-  return JSON.parse(fs.readFileSync(path.resolve(APPROVED_VOICE_REGISTRY_PATH), "utf8"));
+export function resolveApprovedVoiceRegistryPath(explicitPath = null) {
+  const paths = getPaths();
+  return resolveFirstExisting([
+    explicitPath,
+    path.join(paths.reportsDir, "v14_approved_voice_registry.json"),
+    path.resolve(APPROVED_VOICE_REGISTRY_PATH),
+    path.join(paths.fixturesDir, "v14_approved_voice_registry.json"),
+  ]);
+}
+
+export function loadApprovedVoiceRegistryV21(explicitPath = null) {
+  const resolved = resolveApprovedVoiceRegistryPath(explicitPath);
+  if (!resolved) throw new Error(`Voice registry not found (checked reports/ and standalone fixtures)`);
+  return JSON.parse(fs.readFileSync(resolved, "utf8"));
 }
 
 /**

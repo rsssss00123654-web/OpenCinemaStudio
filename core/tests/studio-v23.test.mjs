@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 import { resolveCharacterPackageV23 } from "../production/character-dna-v23.mjs";
 import { validateShotControlInputsV23, INTERACTION_OBJECTS_V23 } from "../production/scene-director-v23.mjs";
 import { evaluateIndependentQaV23 } from "../qc/independent-visual-qa-v23.mjs";
@@ -29,6 +31,11 @@ test("V23 Independent QA never auto-passes missing metrics and routes diagnosis-
   assert.equal(swap.status, "FAILED");
   assert.equal(swap.allowBackendFallback, true);
   assert.match(swap.repairPlan[0].action, /full_character_regions/);
-  const canon = JSON.parse(fs.readFileSync("projects/studio-v23-benchmark/canonical_12_shots.json", "utf8"));
+  const paths = getPaths();
+  const canonPath = resolveFirstExisting([
+    path.join(paths.projectsDir, "studio-v23-benchmark/canonical_12_shots.json"),
+    path.join(paths.fixturesDir, "canonical_12_shots.json"),
+  ]);
+  const canon = JSON.parse(fs.readFileSync(canonPath, "utf8"));
   assert.equal(canon.canonicalShots.length, 12);
 });

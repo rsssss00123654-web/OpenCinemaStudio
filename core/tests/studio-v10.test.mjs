@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { probeBlenderCapabilities } from "../render/blender/blender-client.mjs";
 import { listCharacterRegistry, checkAnimationLicenseCompatibility } from "../assets/character-registry.mjs";
 import { validateCharacterAsset, validateCastConsistency } from "../assets/character-validator.mjs";
@@ -34,24 +37,39 @@ test("Blender 4.5 LTS isolated runtime probe detects Python/NumPy/glTF/Rigify/MP
 });
 
 test("Character registry & validator enforce RPM non-redistribution & animation compatibility", () => {
-  const reg = listCharacterRegistry();
-  assert.equal(reg.presets.length, 6);
-  assert.ok(reg.rigs.some((r) => r.id === "rpm_male" && r.present));
-  assert.ok(reg.rigs.some((r) => r.id === "michelle" && r.present));
+  const realReg = listCharacterRegistry();
+  assert.equal(realReg.presets.length, 6);
+  // Test presence detection cleanly against isolated synthetic glTF stubs (no private rigs needed)
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ocs-char-reg-"));
+  try {
+    const charDir = path.join(tmp, "assets/cache/characters");
+    fs.mkdirSync(charDir, { recursive: true });
+    const stubGlb = Buffer.alloc(1280, 0);
+    Buffer.from("glTF\x02\x00\x00\x00").copy(stubGlb, 0);
+    stubGlb.writeUInt32LE(1280, 8);
+    fs.writeFileSync(path.join(charDir, "rpm_male.glb"), stubGlb);
+    fs.writeFileSync(path.join(charDir, "michelle.glb"), stubGlb);
+    const reg = listCharacterRegistry(tmp);
+    assert.ok(reg.rigs.some((r) => r.id === "rpm_male" && r.present && r.sizeBytes >= 1024));
+    assert.ok(reg.rigs.some((r) => r.id === "michelle" && r.present && r.sizeBytes >= 1024));
+    assert.equal(reg.rigs.find((r) => r.id === "xbot").present, false);
 
-  assert.equal(checkAnimationLicenseCompatibility("rpm_male", "rpm_male_mocap").ok, true);
-  assert.equal(checkAnimationLicenseCompatibility("michelle", "rpm_male_mocap").ok, false);
+    assert.equal(checkAnimationLicenseCompatibility("rpm_male", "rpm_male_mocap").ok, true);
+    assert.equal(checkAnimationLicenseCompatibility("michelle", "rpm_male_mocap").ok, false);
 
-  const pubFail = validateCharacterAsset({ id: "hus", rigId: "rpm_male", publicExport: true });
-  assert.equal(pubFail.ok, false);
-  assert.ok(pubFail.issues.some((x) => x.includes("redistribution_forbidden")));
+    const pubFail = validateCharacterAsset({ id: "hus", rigId: "rpm_male", publicExport: true }, tmp);
+    assert.equal(pubFail.ok, false);
+    assert.ok(pubFail.issues.some((x) => x.includes("redistribution_forbidden")));
 
-  const castWarn = validateCastConsistency([
-    { id: "h", rigId: "rpm_male", animPackId: "rpm_male_mocap" },
-    { id: "f", rigId: "rpm_male", animPackId: "rpm_male_mocap" },
-  ]);
-  assert.equal(castWarn.ok, true);
-  assert.ok(castWarn.warnings.some((w) => w.includes("duplicate_base_mesh")));
+    const castWarn = validateCastConsistency([
+      { id: "h", rigId: "rpm_male", animPackId: "rpm_male_mocap" },
+      { id: "f", rigId: "rpm_male", animPackId: "rpm_male_mocap" },
+    ], tmp);
+    assert.equal(castWarn.ok, true);
+    assert.ok(castWarn.warnings.some((w) => w.includes("duplicate_base_mesh")));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test("Environment templates cover all 10 required environments", () => {

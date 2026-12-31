@@ -7,6 +7,8 @@ import { normalizeHindiNumeralsForSpeech, buildAudioPerformanceTimelineV21, load
 import { planLipsyncShotV21 } from "../render/generative/lipsync-adapter-v21.mjs";
 import { runStudioV22, EXTENDED_GENRES_V22, UNIFIED_COMMANDS_V22 } from "../studio-v22.mjs";
 import fs from "node:fs";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 
 test("V19 prop registry & 180-degree dialogue axis validator work cleanly", () => {
   const c = getPropV19("charpai");
@@ -31,7 +33,12 @@ test("V21 Hindi voice director preserves 4 approved voices and flags CTC alignme
   const reg = loadApprovedVoiceRegistryV21();
   assert.equal(reg.approvedProfiles.length, 4);
   assert.match(normalizeHindiNumeralsForSpeech("मेरे पास 2 गाय और 5 खेत हैं"), /दो.*पांच/);
-  const align = JSON.parse(fs.readFileSync("projects/studio-v13-audition/out/a01_father_alignment.json", "utf8"));
+  const paths = getPaths();
+  const alignPath = resolveFirstExisting([
+    path.join(paths.projectsDir, "studio-v13-audition/out/a01_father_alignment.json"),
+    path.join(paths.fixturesDir, "a01_alignment_sample.json"),
+  ]);
+  const align = JSON.parse(fs.readFileSync(alignPath, "utf8"));
   const tl = buildAudioPerformanceTimelineV21({ alignment: align, speakerId: "raghav", emotion: "emotional_restraint" });
   assert.equal(tl.phonemeVerified, false);
   assert.equal(tl.audioTimingSourceOfTruth, true);

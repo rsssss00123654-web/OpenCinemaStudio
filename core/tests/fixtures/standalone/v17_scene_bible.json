@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "17.0.0",
+  "fixture": true,
+  "referenceImage": "core/tests/fixtures/standalone/synthetic_title_1280x720.png",
+  "referenceSha256": "232e0aab976fca85eda6e748faa6245e01614c9517eaa466fef9f3211a534108",
+  "anchors": {
+    "props": [
+      "woven charpai cot",
+      "clay matka"
+    ]
+  }
+}

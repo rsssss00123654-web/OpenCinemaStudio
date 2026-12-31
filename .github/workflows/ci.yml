@@ -1,0 +1,92 @@
+name: OpenCinemaStudio CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Install, Unit Tests & Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Clean dependency install
+        run: npm ci --no-audit --no-fund
+
+      - name: Environment doctor
+        run: npm run doctor
+
+      - name: Standalone unit tests (CPU-only, zero paid APIs)
+        run: npm run test:standalone
+
+      - name: Repository integrity checks
+        run: |
+          test -f LICENSE
+          test -f LICENSE-UPSTREAM-MIT
+          test -f THIRD_PARTY_LICENSES.md
+          test -f README.md
+          test -f INSTALL.md
+          test -f SECURITY.md
+          ! find . -maxdepth 4 -not -path './.git/*' -not -path './node_modules/*' \( -name '*.key' -o -name '.env' -o -name '*.mp4' -o -name '*.pem' \) | grep -q .
+          echo "Integrity checks passed."
+
+  smoke-render:
+    name: CPU-Safe Dual-Aspect Smoke Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install FFmpeg & Playwright Chromium
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          npm ci --no-audit --no-fund
+          npx playwright-core install chromium
+          npx playwright-core install-deps chromium
+
+      - name: Dual-aspect readcheck smoke test
+        run: npm run smoke
+
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

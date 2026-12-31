@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "18.0.0",
+  "fixture": true,
+  "commercialSafeConditioning": "Reference conditioning + COCO-18 pose (NO InsightFace)",
+  "characters": [
+    {
+      "id": "char_a",
+      "name": "Character A",
+      "heightCm": 174,
+      "referenceImage": "core/tests/fixtures/standalone/synthetic_title_1280x720.png",
+      "referenceSha256": "232e0aab976fca85eda6e748faa6245e01614c9517eaa466fef9f3211a534108"
+    },
+    {
+      "id": "char_b",
+      "name": "Character B",
+      "heightCm": 160,
+      "referenceImage": "core/tests/fixtures/standalone/synthetic_title_1280x720.png",
+      "referenceSha256": "232e0aab976fca85eda6e748faa6245e01614c9517eaa466fef9f3211a534108"
+    }
+  ]
+}

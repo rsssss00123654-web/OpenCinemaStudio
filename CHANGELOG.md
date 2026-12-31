@@ -1,5 +1,13 @@
 # Changelog
 
+## v24.5.1 (2026-12-31) — Standalone Repository Stabilization
+- Added centralized configurable path resolver (`core/config/paths.mjs`) supporting `OCS_CONFIG_DIR`, `OCS_DATA_ROOT`, `OCS_ASSETS_DIR`, `OCS_CACHE_DIR`, `OCS_MODEL_CACHE_DIR`, `OCS_RENDER_CACHE_DIR`, `OCS_PROJECTS_DIR`, `OCS_REPORTS_DIR`, `OCS_TEMP_DIR`, `OCS_GPU_ARTIFACTS_DIR`, and `OCS_ALIGN_PYTHON`.
+- Added safe environment validator (`core/scripts/validate-env.mjs`, `npm run doctor` / `npm run doctor:gpu`) without printing credentials.
+- Added minimal deterministic synthetic standalone fixtures (`core/tests/fixtures/standalone/`, `128 KB`, zero historical project media) so all standalone unit tests run independently of any private workspace.
+- Fixed test artifact write path (`gpu-resource-manager-v18.test.mjs`) to avoid dirtying repo `reports/`.
+- Fixed `studio-v15` CLI test to exercise `prepare --out <tmp>` directly instead of checking a stale historical file.
+- Added `core/assets/external-asset-manifest.example.json`, updated `INSTALL.md` and `.env.example`, and added lightweight GitHub Actions CI (`.github/workflows/ci.yml`: unit tests, CPU-safe readcheck smoke test, repo integrity, and Gitleaks secret scanning with `permissions: contents: read`).
+
 ## v24.5 (2026-12-30) — Initial OpenCinemaStudio Public Baseline
 - Recovered isolated **Blender 4.5.18 LTS** with full `CYCLES` + OpenImageDenoise on CPU VM.
 - Completed 4-route controlled visual benchmark (`compare_subject1_geo.jpg`, `compare_nozzle_repaired.jpg`).

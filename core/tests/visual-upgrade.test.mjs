@@ -36,24 +36,47 @@ test("sculta adapter caches generated GLB and preserves named parts", () => {
 });
 
 test("polyhaven adapter serves cached CC0 textures & HDRIs offline", async () => {
-  const tex = await fetchPolyHavenTexture("metal_plate", { resolution: "1k", offline: true });
-  assert.equal(tex.cached, true);
-  assert.equal(tex.license, "CC0-1.0");
-  assert.ok(fs.existsSync(tex.maps.map));
-  const hdri = await fetchPolyHavenHdri("blocky_photo_studio", { resolution: "1k", offline: true });
-  assert.equal(hdri.cached, true);
-  assert.ok(fs.existsSync(hdri.hdriPath));
-  await assert.rejects(() => fetchPolyHavenTexture("definitely_missing_asset_xyz", { offline: true }));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ph-cache-test-"));
+  try {
+    const texDir = path.join(tmp, "textures/metal_plate/1k");
+    const hdriDir = path.join(tmp, "hdris/blocky_photo_studio/1k");
+    fs.mkdirSync(texDir, { recursive: true });
+    fs.mkdirSync(hdriDir, { recursive: true });
+    const texPath = path.join(texDir, "diffuse.png");
+    const hdriPath = path.join(hdriDir, "studio.hdr");
+    fs.copyFileSync("core/tests/fixtures/standalone/polyhaven/textures/metal_plate/1k/diffuse.png", texPath);
+    fs.copyFileSync("core/tests/fixtures/standalone/polyhaven/hdri/blocky_photo_studio/1k/studio.hdr", hdriPath);
+    fs.writeFileSync(path.join(texDir, "manifest.json"), JSON.stringify({
+      id: "metal_plate", type: "texture", resolution: "1k", license: "CC0-1.0", maps: { map: texPath },
+    }));
+    fs.writeFileSync(path.join(hdriDir, "manifest.json"), JSON.stringify({
+      id: "blocky_photo_studio", type: "hdri", resolution: "1k", license: "CC0-1.0", hdriPath,
+    }));
+
+    const tex = await fetchPolyHavenTexture("metal_plate", { resolution: "1k", cacheDir: tmp, offline: true });
+    assert.equal(tex.cached, true);
+    assert.equal(tex.license, "CC0-1.0");
+    assert.ok(fs.existsSync(tex.maps.map));
+    const hdri = await fetchPolyHavenHdri("blocky_photo_studio", { resolution: "1k", cacheDir: tmp, offline: true });
+    assert.equal(hdri.cached, true);
+    assert.ok(fs.existsSync(hdri.hdriPath));
+    await assert.rejects(() => fetchPolyHavenTexture("definitely_missing_asset_xyz", { cacheDir: tmp, offline: true }));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test("glb-optimize shrinks Sculta GLB with zero lost named nodes", async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "glb-opt-test-"));
   try {
+    const script = 'units("mm")\npart_a = box(40, 40, 20) | group("part_a")\npart_b = cyl(14, 30, segs=36) | move(0, 0, 22) | group("part_b")';
+    const raw = generateScultaAsset({ name: "gear-unit", script, cacheDir: tmp });
+    assert.equal(raw.ok, true);
     const outPath = path.join(tmp, "gear.opt.glb");
     const res = await optimizeGLB({
-      inputPath: "assets/samples/models/gear-assembly.raw.glb",
+      inputPath: raw.glbPath,
       outputPath: outPath,
-      simplifyRatio: 0.9,
+      simplifyRatio: 0.85,
       compressMeshopt: true,
     });
     assert.equal(res.ok, true);

@@ -1,4 +1,4 @@
-# OpenCinemaStudio (V24.5)
+# OpenCinemaStudio (V24.5.1)
 
 **OpenCinemaStudio** is an open-source, **hybrid AI video production framework** combining deterministic 3D/2D code rendering (`Three.js`, `Canvas`, `Blender 4.5 LTS Cycles`), generative visual/motion models (`FLUX.2-klein-4B`, `LTX-Video 2B`), neural voice-first TTS (`ElevenLabs V4`, `Gemini TTS`, `edge-tts`), automated quality control (`QC V2`, `Temporal QC`, `Visual Critic`), and cloud GPU orchestration (`Kaggle` / `Colab` Tesla T4).
 
@@ -70,14 +70,18 @@ See [`INSTALL.md`](INSTALL.md) for full instructions.
 ```bash
 git clone https://github.com/rsssss00123654-web/OpenCinemaStudio.git
 cd OpenCinemaStudio
-npm install
+npm ci
+npx playwright-core install chromium
 python3 -m pip install -r requirements-core.txt
 
-# Run unit tests (79/95 pass standalone; 16 historical tests expect excluded local reports/projects/caches)
-node --test core/tests/*.test.mjs
+# Validate environment without exposing credentials
+npm run doctor
 
-# Dual-aspect readcheck smoke test on one style
-node core/render/readcheck.mjs 3d-globe-network --aspect both
+# Run all 95 standalone unit tests (zero external workspace, zero GPU, zero paid APIs)
+npm run test:standalone
+
+# Dual-aspect readcheck smoke test (16:9 and 9:16)
+npm run smoke
 
 # Run V24.1–V24.5 CLI QC on an existing MP4
 node core/production/v24-1-cli.mjs qc --file <video.mp4> --duration <sec>

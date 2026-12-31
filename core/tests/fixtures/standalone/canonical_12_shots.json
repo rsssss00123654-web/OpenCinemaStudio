@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "23.0.0",
+  "fixture": true,
+  "canonicalShots": [
+    {
+      "shotId": "canon_01",
+      "shotType": "MS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_02",
+      "shotType": "FS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_03",
+      "shotType": "MS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_04",
+      "shotType": "FS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_05",
+      "shotType": "MS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_06",
+      "shotType": "FS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_07",
+      "shotType": "MS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_08",
+      "shotType": "FS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_09",
+      "shotType": "MS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_10",
+      "shotType": "FS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_11",
+      "shotType": "MS",
+      "aspect": "16:9"
+    },
+    {
+      "shotId": "canon_12",
+      "shotType": "FS",
+      "aspect": "16:9"
+    }
+  ]
+}

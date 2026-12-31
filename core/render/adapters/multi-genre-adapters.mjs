@@ -41,7 +41,7 @@ export function probeInstalledBackends() {
     motion_canvas: hasFile("core/render/adapters/node_tools/node_modules/@motion-canvas/core/package.json"),
     opentimelineio: hasFile(".venv-adapters/bin/python") && hasFile("core/render/adapters/otio_adapter.py"),
     pyscenedetect: hasFile(".venv-adapters/bin/python") && hasFile("core/render/adapters/scenedetect_adapter.py"),
-    whisperx: hasFile(".venv-align/bin/python") && hasFile("core/audio/whisperx-aligner.py"),
+    whisperx: (Boolean(process.env.OCS_ALIGN_PYTHON) && fs.existsSync(process.env.OCS_ALIGN_PYTHON) || hasFile(".venv-align/bin/python")) && hasFile("core/audio/whisperx-aligner.py"),
   };
   return listOptionalBackends().map((b) => ({
     ...b,

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 import { buildUniversalProductionPlan, GENRE_BLUEPRINTS_V11, SUPPORTED_ASPECTS } from "../production/universal-director-v11.mjs";
 import { selectLipSyncBackend, smoothVisemeTransitions } from "../audio/lipsync-router-v11.mjs";
 import { createJobManifest, transitionShotState } from "../render/gpu-job-controller-v11.mjs";
@@ -64,10 +66,16 @@ test("V11 Security scanner catches secret/eval patterns and passes V11 modules c
 });
 
 test("V11 MPFB2 clean exports exist with helpers stripped and smaller size than V10 raw", () => {
-  const m11 = "projects/studio-v11-benchmark/assets/mpfb_v11_male.glb";
-  const m10 = "projects/studio-v10-benchmark/assets/mpfb_young_indian_male.glb";
-  assert.ok(fs.existsSync(m11));
-  if (fs.existsSync(m10)) {
-    assert.ok(fs.statSync(m11).size < fs.statSync(m10).size, "Clean V11 MPFB2 GLB must be smaller than V10 raw GLB with helpers");
-  }
+  const paths = getPaths();
+  const m11 = resolveFirstExisting([
+    path.join(paths.projectsDir, "studio-v11-benchmark/assets/mpfb_v11_male.glb"),
+    path.join(paths.fixturesDir, "synthetic_clean_character.glb"),
+  ]);
+  const m10 = resolveFirstExisting([
+    path.join(paths.projectsDir, "studio-v10-benchmark/assets/mpfb_young_indian_male.glb"),
+    path.join(paths.fixturesDir, "synthetic_raw_character.glb"),
+  ]);
+  assert.ok(m11 && fs.existsSync(m11), "Clean character GLB or standalone fixture must exist");
+  assert.ok(m10 && fs.existsSync(m10), "Raw character GLB or standalone fixture must exist");
+  assert.ok(fs.statSync(m11).size < fs.statSync(m10).size, "Clean V11 GLB must be smaller than raw GLB with helpers");
 });

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { getPaths, resolveFirstExisting } from "../config/paths.mjs";
 import { buildPose3D, projectPoseToOpenPose, validateOpenPoseSkeleton } from "../production/human-pose-engine-v18.mjs";
 import { buildCharacterIdentityPlanV18, EXPERIMENTAL_IP_STRENGTHS_V18 } from "../production/character-identity-v18.mjs";
 import { compileSdxlPromptV18, EXPRESSION_PRESETS_V18, CINEMATOGRAPHY_PRESETS_V18 } from "../production/prompt-compiler-v18.mjs";
@@ -21,7 +23,12 @@ test("V18 pose engine produces anatomically valid COCO-18 full-body walking & 90
 });
 
 test("V18 identity engine keeps NO InsightFace and flags overly strong frontal lock", () => {
-  const cb = JSON.parse(fs.readFileSync("assets/character-bibles/v18/character_bible.json", "utf8"));
+  const paths = getPaths();
+  const cbPath = resolveFirstExisting([
+    path.join(paths.assetsDir, "character-bibles/v18/character_bible.json"),
+    path.join(paths.fixturesDir, "bibles/v18/character_bible.json"),
+  ]);
+  const cb = JSON.parse(fs.readFileSync(cbPath, "utf8"));
   assert.deepEqual([...EXPERIMENTAL_IP_STRENGTHS_V18], [0.25, 0.40, 0.55]);
   assert.match(cb.commercialSafeConditioning, /NO InsightFace/);
   const okPlan = buildCharacterIdentityPlanV18({ character: cb.characters[0], shotType: "side_profile", overrideIpScale: 0.40 });
@@ -45,7 +52,12 @@ test("V18 prompt compiler has 10 expressions, 7 lenses, and zero CLIP truncation
 });
 
 test("V18 two-character composer prevents overlapping regional masks", () => {
-  const cb = JSON.parse(fs.readFileSync("assets/character-bibles/v18/character_bible.json", "utf8"));
+  const paths = getPaths();
+  const cbPath = resolveFirstExisting([
+    path.join(paths.assetsDir, "character-bibles/v18/character_bible.json"),
+    path.join(paths.fixturesDir, "bibles/v18/character_bible.json"),
+  ]);
+  const cb = JSON.parse(fs.readFileSync(cbPath, "utf8"));
   const good = buildTwoCharacterPlanV18({ leftCharacter: cb.characters[0], rightCharacter: cb.characters[1] });
   assert.equal(good.ok, true);
   assert.ok(good.relativeHeightRatio > 1.0);
